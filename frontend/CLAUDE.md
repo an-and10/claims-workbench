@@ -2,8 +2,9 @@
 
 React 19, built with Vite. The approval gate in `../CLAUDE.md` applies.
 
-TypeScript or JavaScript, the component library, routing and data handling are not decided
-yet. They will be in `../docs/architecture.md`. Do not assume them.
+JavaScript, React Router, plain CSS and our own `fetch` code. The details are in
+`../docs/architecture.md`, with the reasons in `../docs/decisions/`. If something is missing
+there, ask Anand.
 
 ## Rules for all frontend work
 
@@ -12,6 +13,8 @@ yet. They will be in `../docs/architecture.md`. Do not assume them.
 - Every screen that loads data handles four states: loading, empty, error and loaded.
 - Never lose what an adjuster typed because a request failed.
 - Everything works by keyboard, and every input has a label. Never use colour alone for status.
+- No automated frontend tests (`../docs/decisions/021-no-automated-frontend-tests.md`). Check by hand
+  in the browser against the running backend, and record what was checked in the task file.
 - Ask before adding a dependency to `package.json`.
 
 ## Commands (once there is code)

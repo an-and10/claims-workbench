@@ -19,4 +19,4 @@ Option B. Anand gave no reason. The AI had recommended option A.
 ## Consequences
 
 - Wrong field names are not caught before running. To reduce the risk, all API calls sit in
-  one place, and tests use replies that match the contract.
+  one place. Tests were meant to help too, but decision 021 leaves out automated frontend tests.

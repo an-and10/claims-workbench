@@ -23,5 +23,5 @@ One sentence on what an adjuster can do, or what the system can do, once this is
 ## Done when
 
 - [ ] A check that someone else can repeat
-- [ ] Tests for the main path and at least one failure
+- [ ] Backend: tests for the main path and at least one failure. Frontend: both checked by hand
 - [ ] Reviewer agent has no open blocking findings

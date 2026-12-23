@@ -17,6 +17,10 @@ flowchart LR
   I --> F
 ```
 
+The tester agent runs only on the riskiest tasks: 001, 002, 006, 007, 010 and 012
+([decision 020](decisions/020-tester-on-risky-tasks.md)). On other tasks the developer's work goes
+straight to the reviewer.
+
 ## Agents and skills
 
 - An **agent** is who does the work. It has one role and only the tools it needs.

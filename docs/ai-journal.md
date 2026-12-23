@@ -112,3 +112,38 @@ Each entry says who decided. Nothing is added after the fact to look better.
   out-of-date status changes. It also proposed time limits and three delivery attempts.
 - **Anand decided:** Accepted all, including the assumptions. No reason given.
 - **Result:** Recorded in decisions 017, 018 and 019. All nine architecture topics now have a decision.
+
+## 2026-12-24: Architecture approved, work split into tasks
+
+- **Asked:** AI was asked to move on after Anand approved the design and architecture.
+- **AI suggested:** 13 small tasks, each for one side. The first three give a working path from
+  the database to the screen. Messages come last, so they are cut first if time runs short.
+- **Anand decided:** Approved the Architecture stage. The task list is waiting for their review.
+- **Result:** The tasks are in `docs/tasks/`. Coding is not approved yet.
+
+## 2026-12-24: Coding approved, with fewer agent steps and no frontend tests
+
+- **Asked:** AI asked how many agents to use on each task, and which frontend test libraries.
+- **AI suggested:** The tester agent on six risky tasks only, and Vitest with React Testing Library.
+- **Anand decided:** Accepted the tester on risky tasks only. Overrode the test libraries: no
+  automated frontend tests. No reasons given. Approved the Coding stage.
+- **Result:** Recorded in decisions 020 and 021. Frontend agents and skills now check by hand.
+
+## 2026-12-24: Task 001, claim tables and sample data
+
+- **Asked:** The developer, tester and reviewer agents were asked to build and check task 001.
+- **AI produced:** Seven tables, 30 made-up claims and 7 tests. The tester added 7 more tests.
+- **What the AI got wrong:** A comment by the developer agent said sample data could be left out at any
+  time. The tester found that this breaks an existing database once a third migration exists. The
+  reviewer found that half of the rule matching details to claim type had no test.
+- **Result:** The comment was corrected, two tests were added, and all 16 pass. Setup steps were
+  added to the README. Waiting for Anand's review. The database does not refuse a claim with no details part.
+- **How it was run:** The session started in the root folder, which cannot load the backend agents, so
+  general agents followed the backend role files.
+
+## 2026-12-24: Task 001 approved
+
+- **Asked:** Anand was asked to review the tables and sample data.
+- **Anand decided:** Approved, after running it on their own database: all tables and scripts ran
+  well, and they found no issues.
+- **Result:** Task 001 is done. Task 002, the caseload API, is next.

@@ -2,8 +2,8 @@
 
 The only agreement between frontend and backend. Change it here first, then in code.
 
-**Status:** draft, waiting for Anand to approve the Architecture stage. It follows Anand's decisions
-in `decisions/`. Field names, error codes, page sizes and upload limits are AI proposals.
+**Status:** approved by Anand on 2026-12-24 with the Architecture stage. It follows the decisions in
+`decisions/`. The AI proposed the field names, error codes, page sizes and upload limits.
 
 ## Conventions
 
