@@ -83,9 +83,9 @@ class ClaimApiTest {
                   "motorDetails": { "vehicleRegistration": "TEST-1", "vehicleModel": "Test model" },
                   "propertyDetails": null,
                   "allowedMoves": [
-                    { "toStatus": "APPROVED", "reasonRequired": false },
-                    { "toStatus": "REJECTED", "reasonRequired": true },
-                    { "toStatus": "WAITING", "reasonRequired": false }
+                    { "toStatus": "APPROVED" },
+                    { "toStatus": "REJECTED" },
+                    { "toStatus": "WAITING" }
                   ]
                 }
                 """);
@@ -113,7 +113,7 @@ class ClaimApiTest {
                   "policy": { "policyNumber": "T-POLICY", "validFrom": "2026-01-01", "validTo": "2026-12-31" },
                   "motorDetails": null,
                   "propertyDetails": { "address": "1 Test Street", "damageType": "Water" },
-                  "allowedMoves": [{ "toStatus": "IN_REVIEW", "reasonRequired": false }]
+                  "allowedMoves": [{ "toStatus": "IN_REVIEW" }]
                 }
                 """);
     }

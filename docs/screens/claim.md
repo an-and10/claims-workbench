@@ -83,11 +83,45 @@ On a narrow screen, the two columns become one.
 | Rejected | Reject |
 | Closed | Close claim |
 
-- A move that needs no reason is sent at once.
-- A move that needs a reason (Reject and Reopen) opens a small form under the buttons, with a reason
-  box, a confirm button and Cancel.
+- Every move is sent at once. No reason is asked for
+  ([decision 023](../decisions/023-no-reasons-for-now.md)).
 - The buttons are disabled while a change is being sent, so a double click sends one request.
 - Afterwards, the claim and its history load again.
+
+## Messages (task 013)
+
+**Status:** draft, waiting for Anand's approval. The section sits below the history.
+
+```
+Messages
+Repairer [ Sample Garage v ]
+Message  [                                             ]
+         [                                             ]   [Send]
+
+You to Sample Garage              24 Dec 2026, 10:05   Sent
+Can you send an estimate?
+
+Sample Garage (simulated reply)   24 Dec 2026, 10:05
+Thank you. We will look at this claim.
+```
+
+- **Order:** oldest first, so it reads like a conversation.
+- **Sending, Sent and Failed** are shown in words. A failed message says "Failed. The repairer did not
+  get this message. You can send it again as a new message."
+- **New replies** appear without a page refresh. The page asks every 10 seconds, and stops when the
+  adjuster leaves the claim.
+- **Simulated replies** are always marked as simulated.
+- **Send** is disabled while a message is being sent. The box empties only after the message is saved.
+- An empty message is not sent. The page says "Write a message." by the box.
+
+| State | What the adjuster sees |
+|---|---|
+| Loading | "Loading messages..." |
+| No messages | "No messages yet." |
+| Messages fail to load | "We could not load the messages.", the reason and Try again. Messages already shown stay |
+| Repairers fail to load | "We could not load the repairers." and Try again. The thread still shows |
+| Send fails | The API's message. The text stays |
+| No answer to a send | "We could not confirm this was sent. Send it again: it will not be sent twice." The text stays |
 
 ## States
 
@@ -111,21 +145,22 @@ When a status change is sent (task 007):
 
 | What happened | What the adjuster sees |
 |---|---|
-| Someone changed the claim first | The API's message. The newer claim is loaded, nothing is saved, and a typed reason stays |
+| Someone changed the claim first | The API's message. The newer claim is loaded, and nothing is saved |
 | The move is no longer allowed | The API's message, and the claim loads again |
-| No answer in 10 seconds | "We could not confirm this was saved." The claim loads again, and a typed reason stays |
+| No answer in 10 seconds | "We could not confirm this was saved." The claim loads again |
 
 ## API used
 
 - `GET /claims/{id}`: all fields. `version` is not shown, but is sent with a status change
 - `GET /claims/{id}/events`: all fields except `type`
 - `POST /claims/{id}/status-changes`, in task 007
-- Documents in task 011, messages in task 013
+- Messages in task 013. Documents in task 011, which is not built yet
+  ([decision 024](../decisions/024-documents-designed-not-built.md))
 
 Nothing is missing from the contract.
 
 ## Choices made by Anand
 
 - **One page, no tabs.** Extra tabs holding only a few records would add design overhead.
-- **The reason form is part of the page, not a popup.** Popups are for warnings, alerts and
-  information. A form on the page adds value to the user journey.
+- **Forms are part of the page, not popups.** Popups are for warnings, alerts and information. A form
+  on the page adds value to the user journey. The reason form itself is left out for now.

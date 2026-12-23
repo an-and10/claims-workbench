@@ -2,7 +2,7 @@
 
 - **Side:** backend
 - **Depends on:** 002
-- **Status:** To do
+- **Status:** Done, approved by Anand on 2026-12-24 after their own manual test
 
 ## Goal
 
@@ -26,7 +26,7 @@ The outstanding liability for the caseload can be read as one total in INR.
 
 ## Done when
 
-- [ ] The real reply matches the contract
-- [ ] Tests show rejected and closed claims count as zero, and the total is in INR
-- [ ] A test shows a claim paid above its estimate counts as zero
-- [ ] Reviewer agent has no open blocking findings
+- [x] The real reply matches the contract
+- [x] Tests show rejected and closed claims count as zero, and the total is in INR
+- [x] A test shows a claim paid above its estimate counts as zero
+- [x] Reviewer agent has no open blocking findings

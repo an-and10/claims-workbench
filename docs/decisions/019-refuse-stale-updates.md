@@ -19,5 +19,5 @@ colleague's decision.
 
 ## Consequences
 
-- The adjuster's typed reason is kept, and they decide again after seeing the newer claim.
+- The adjuster decides again after seeing the newer claim.
 - After a timeout, retrying a change that was in fact saved is refused safely.

@@ -69,16 +69,16 @@ erDiagram
 
 Any move not in this table is refused. Every move adds a claim event.
 
-| From | To | When | Reason required |
-|---|---|---|---|
-| New | In review | Adjuster starts the review | No |
-| In review | Waiting | Information or a repairer is needed | No |
-| Waiting | In review | What was needed has arrived | No |
-| In review | Approved | Claim is accepted | No |
-| In review | Rejected | Claim is declined | Yes |
-| Approved | Closed | Work is finished | No |
-| Rejected | Closed | Nothing more to do | No |
-| Closed | In review | Claim is reopened | Yes |
+| From | To | When |
+|---|---|---|
+| New | In review | Adjuster starts the review |
+| In review | Waiting | Information or a repairer is needed |
+| Waiting | In review | What was needed has arrived |
+| In review | Approved | Claim is accepted |
+| In review | Rejected | Claim is declined |
+| Approved | Closed | Work is finished |
+| Rejected | Closed | Nothing more to do |
+| Closed | In review | Claim is reopened |
 
 ```mermaid
 stateDiagram-v2
@@ -87,10 +87,10 @@ stateDiagram-v2
   InReview --> Waiting
   Waiting --> InReview
   InReview --> Approved
-  InReview --> Rejected: reason
+  InReview --> Rejected
   Approved --> Closed
   Rejected --> Closed
-  Closed --> InReview: reason
+  Closed --> InReview
 ```
 
 ## 3. Service boundaries

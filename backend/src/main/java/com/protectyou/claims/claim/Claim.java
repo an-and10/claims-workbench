@@ -6,6 +6,7 @@ import jakarta.persistence.Enumerated;
 import jakarta.persistence.FetchType;
 import jakarta.persistence.Id;
 import jakarta.persistence.ManyToOne;
+import jakarta.persistence.Version;
 import java.math.BigDecimal;
 import java.time.Instant;
 import java.time.LocalDate;
@@ -15,6 +16,8 @@ class Claim {
 
     @Id
     private Long id;
+    /** Goes up by itself with every change. A change based on an older version is refused. */
+    @Version
     private long version;
     private String claimNumber;
     @Enumerated(EnumType.STRING)
@@ -34,6 +37,11 @@ class Claim {
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     private Claimant claimant;
     private Long adjusterId;
+
+    void moveTo(ClaimStatus newStatus, Instant at) {
+        status = newStatus;
+        statusSince = at;
+    }
 
     Long getId() {
         return id;

@@ -258,3 +258,84 @@ Each entry says who decided. Nothing is added after the fact to look better.
 - **Anand decided:** Confirmed that reason, and added that they will test every frontend task by hand
   themselves.
 - **Result:** Recorded in decision 021. Anand's own test comes after the agents' browser checks.
+
+## 2026-12-24: Task 005, claim screen
+
+- **Asked:** The developer and reviewer agents were asked to build and check task 005.
+- **AI produced:** The claim screen, with the claim and its history loading separately.
+- **What the AI got wrong:** Nothing blocking. The reviewer found that a failed refresh of the claim also
+  made fresh history look out of date, and that the page had no main heading until the claim loaded.
+- **Result:** Both are fixed and were checked in Chrome. The reviewer also suggested showing the claim
+  number in the browser tab. It is not in the design, so it was left out. Waiting for Anand's manual
+  test and review.
+
+## 2026-12-24: Task 005 approved after Anand's manual test
+
+- **Asked:** Anand was asked to test the claim screen by hand and review it.
+- **Anand decided:** Approved. All their manual test cases passed, and they went through every file
+  changed for the task, and saw the claim detail and history endpoints behind the screen.
+- **Result:** Task 005 is done. Task 006, the status change API, is next, with all three agents.
+
+## 2026-12-24: Task 006, status change API
+
+- **Asked:** The developer, tester and reviewer agents were asked to build and check task 006.
+- **AI produced:** One request that changes a claim's status. The status and its history line are saved
+  together, and a change based on old data is refused.
+- **What the AI got wrong:** The developer agent's first test for a failure halfway also passed with the
+  transaction removed, so it proved nothing. The agent found this by breaking the code on purpose, and
+  made the test stricter. The tester found no defects, but found two rules that no test protected. The
+  reviewer found repeated code in the error handling and one message written for developers.
+- **Result:** All are fixed, and all 88 tests pass. The tester also ran 60 races between changes in the
+  running app, and exactly one was saved each time. The AI chose to save a reason even when it is not
+  needed, and to set no length limit. Waiting for Anand's review.
+
+## 2026-12-24: Task 006 approved
+
+- **Asked:** Anand was asked to review the status change API.
+- **Anand decided:** Reviewed the endpoint and said it looks good. They asked where the buttons are on the
+  screen, so that they can check the status rules there.
+- **Result:** Task 006 is done. The buttons are task 007, which is next. Whether to limit the length of a
+  reason is still open.
+
+## 2026-12-24: No reasons for status changes
+
+- **Asked:** AI asked whether to save a reason that is not required, and whether to limit its length.
+- **AI suggested:** Yes to both.
+- **Anand decided:** Agreed with both ideas, but went further and cut reasons from this version. Their
+  reason: they are not needed in the current scope, and would mean building a form.
+- **Result:** Reject and Reopen are now one click, and the backend no longer requires a reason. This
+  undoes part of tasks 006 and 007 and of the approved claim screen. It is recorded in decision 023, and
+  the README lists it as a known gap. No length limit was added, because the screen sends no reason.
+
+## 2026-12-24: Task 007, status buttons, tested by Anand
+
+- **Asked:** The developer, tester and reviewer agents were asked to build and check task 007.
+- **AI produced:** One button for each move the backend allows, with a clear message for every outcome.
+- **What the AI got wrong:** A quick double click on Resume review also approved the claim, because the
+  Approve button appeared in the same place. The developer agent found and fixed this. The tester then
+  found that a slow triple click still did it.
+- **Anand decided:** Tested the whole status cycle by hand, and all of it passed. They had seen some of
+  the review findings themselves. They chose to fix only the readability point, and to skip the other
+  four as not needed in this scope.
+- **Result:** That point is fixed. The AI also raised the wait after a click to 0.8 seconds for the
+  triple click. The skipped points that affect adjusters are listed in the task file.
+
+## 2026-12-24: Task 008, liability summary API
+
+- **Asked:** The developer and reviewer agents were asked to build and check task 008.
+- **AI produced:** One INR total for the caseload, the approved part, and the number of open claims. It
+  uses the same rule as the caseload, so the two cannot disagree.
+- **What the AI got wrong:** Nothing blocking. The reviewer found that the contract did not say which
+  claims count as open, and that a test still expected the old rule about reasons.
+- **Result:** Both are fixed. Waiting for Anand's review.
+
+## 2026-12-24: Tasks 007 and 008 approved, and documents left out
+
+- **Asked:** Anand was asked to approve both tasks, and to choose between building documents only or
+  documents and messages in the time left.
+- **AI suggested:** Documents only, because they show how a half-finished save is handled.
+- **Anand decided:** Approved both tasks after checking all the files and testing by hand. Overrode the
+  AI on scope: skip document upload, because time is very limited and the next part, messages, is more
+  important. Keep documents in the architecture and design.
+- **Result:** Recorded in decision 024. Tasks 010 and 011 are marked as designed but not built, and the
+  README lists the gap. Task 012, messages, is next.

@@ -5,6 +5,7 @@ import { API_PATHS } from '../utils/constants.js';
 import { formatTime } from '../utils/format.js';
 import { ClaimsTable } from './ClaimsTable.jsx';
 import { FilterBar } from './FilterBar.jsx';
+import { LiabilitySummary } from './LiabilitySummary.jsx';
 
 export function CaseloadPage() {
   // The page address holds the filters, sort and page number.
@@ -18,8 +19,16 @@ export function CaseloadPage() {
   query.set('page', page - 1);
   const { data, updatedAt, error, loading, reload } = useLoad(`${API_PATHS.CLAIMS}?${query}`);
 
+  // Loaded separately, so the claims still work if this fails.
+  const liability = useLoad(API_PATHS.LIABILITY_SUMMARY);
+
   // Keeps the search box right after Back or Forward.
   useEffect(() => setSearchText(search), [search]);
+
+  function refresh() {
+    reload();
+    liability.reload();
+  }
 
   function changeFilter(name, value) {
     const newAddress = new URLSearchParams(address);
@@ -46,6 +55,8 @@ export function CaseloadPage() {
   return (
     <>
       <h1>Your caseload</h1>
+
+      <LiabilitySummary liability={liability} />
 
       <FilterBar
         address={address}
@@ -79,7 +90,7 @@ export function CaseloadPage() {
         </p>
         {data && (
           <p>
-            Updated {formatTime(updatedAt)} <button onClick={reload}>Refresh</button>
+            Updated {formatTime(updatedAt)} <button onClick={refresh}>Refresh</button>
           </p>
         )}
       </div>

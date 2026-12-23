@@ -18,8 +18,21 @@ const UNREADABLE_REPLY = {
 };
 
 // Returns the data, or throws an error with { code, message, fieldErrors }.
-export async function getJson(path) {
-  const response = await sendRequest(path);
+export function getJson(path) {
+  return requestJson(path);
+}
+
+// Sends data once and never tries again by itself. Returns and throws the same as getJson.
+export function postJson(path, data) {
+  return requestJson(path, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(data),
+  });
+}
+
+async function requestJson(path, options) {
+  const response = await sendRequest(path, options);
   const body = parseJson(response.text);
 
   if (response.ok && body) return body;
@@ -27,9 +40,10 @@ export async function getJson(path) {
   throw UNREADABLE_REPLY;
 }
 
-async function sendRequest(path) {
+async function sendRequest(path, options) {
   try {
     const response = await fetch(API_BASE_PATH + path, {
+      ...options,
       signal: AbortSignal.timeout(REQUEST_TIME_LIMIT),
     });
     return { ok: response.ok, text: await response.text() };

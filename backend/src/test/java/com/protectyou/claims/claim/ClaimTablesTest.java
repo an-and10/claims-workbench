@@ -44,9 +44,9 @@ class ClaimTablesTest {
 
     @Test
     void sampleHistoryFollowsTheAllowedMovesAndEndsInTheClaimStatus() {
-        Set<String> movesWithoutReason = Set.of("NEW to IN_REVIEW", "IN_REVIEW to WAITING", "WAITING to IN_REVIEW",
-                "IN_REVIEW to APPROVED", "APPROVED to CLOSED", "REJECTED to CLOSED");
-        Set<String> movesWithReason = Set.of("IN_REVIEW to REJECTED", "CLOSED to IN_REVIEW");
+        Set<String> allowedMoves = Set.of("NEW to IN_REVIEW", "IN_REVIEW to WAITING", "WAITING to IN_REVIEW",
+                "IN_REVIEW to APPROVED", "IN_REVIEW to REJECTED", "APPROVED to CLOSED", "REJECTED to CLOSED",
+                "CLOSED to IN_REVIEW");
 
         for (Map<String, Object> claim : jdbc.queryForList("SELECT * FROM claim")) {
             List<Map<String, Object>> events = jdbc.queryForList(
@@ -59,7 +59,7 @@ class ClaimTablesTest {
                 String move = event.get("summary").toString().replace("Moved from ", "")
                         .toUpperCase().replace(" TO ", " to ").replace("IN REVIEW", "IN_REVIEW");
                 assertThat(move).as("%s", claim.get("claim_number")).startsWith(status + " to ");
-                assertThat(event.get("reason") == null ? movesWithoutReason : movesWithReason).contains(move);
+                assertThat(allowedMoves).contains(move);
                 status = move.substring(move.indexOf(" to ") + 4);
             }
             assertThat(claim.get("status")).isEqualTo(status);

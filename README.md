@@ -3,8 +3,10 @@
 A claims workbench for insurance adjusters, built with a Spring Boot backend and a
 React frontend.
 
-**Status:** in progress. The caseload screen works, with filters, sorting and paging. The claim
-screen and the other features are still to come.
+**Status:** in progress. The caseload screen works, with filters, sorting and paging. Each claim
+opens with its details and history, and its status can be changed. The liability total has an API but is
+not on the screen yet. Messages are still to come. Documents are
+designed but not built.
 
 | Folder | Contents |
 |---|---|
@@ -58,9 +60,16 @@ To be written once the architecture is approved.
 
 ## Known gaps and next steps
 
+- **No document upload.** It is designed, but there was no time to build it
+  ([decision 024](docs/decisions/024-documents-designed-not-built.md)). This is the first next step. Files
+  would be stored on disk locally, and in S3 in production.
 - **No login.** Anyone who can reach the app can open every claim. Real use needs login and a check on
   who may see each claim ([decision 022](docs/decisions/022-all-claims-open-to-all-users.md)).
-
+- **The estimate is read only.** It cannot be corrected when a quote arrives
+  ([decision 014](docs/decisions/014-estimate-read-only.md)).
+- **No reason when rejecting or reopening a claim.** The history does not say why. The API already
+  accepts an optional reason, so the next step is a form for it
+  ([decision 023](docs/decisions/023-no-reasons-for-now.md)).
 - **No automated frontend tests.** With limited time, automated tests cover the backend, where the
   business rules are. Anand tests each screen by hand
   ([decision 021](docs/decisions/021-no-automated-frontend-tests.md)). Next step: add tests for the main

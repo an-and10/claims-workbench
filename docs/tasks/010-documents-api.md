@@ -2,7 +2,7 @@
 
 - **Side:** backend
 - **Depends on:** 004
-- **Status:** To do
+- **Status:** Designed, not built, for lack of time ([decision 024](../decisions/024-documents-designed-not-built.md))
 
 ## Goal
 

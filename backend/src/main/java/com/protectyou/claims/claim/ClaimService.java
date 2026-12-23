@@ -39,7 +39,7 @@ class ClaimService {
                 .toList();
     }
 
-    private Claim getClaim(long id) {
+    Claim getClaim(long id) {
         return claims.findById(id).orElseThrow(() -> new NotFoundException("We could not find this claim."));
     }
 
