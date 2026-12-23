@@ -2,7 +2,7 @@
 
 - **Side:** backend
 - **Depends on:** 001
-- **Status:** In review
+- **Status:** Done
 
 ## Goal
 

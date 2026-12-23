@@ -15,6 +15,8 @@ there, ask Anand.
 - Everything works by keyboard, and every input has a label. Never use colour alone for status.
 - No automated frontend tests (`../docs/decisions/021-no-automated-frontend-tests.md`). Check by hand
   in the browser against the running backend, and record what was checked in the task file.
+- Keep code simple enough for any developer to follow: short methods, plain names, and no clever
+  shortcuts. If a simpler version does the job, use it.
 - Ask before adding a dependency to `package.json`.
 
 ## Commands (once there is code)

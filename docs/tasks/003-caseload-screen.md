@@ -2,7 +2,7 @@
 
 - **Side:** frontend
 - **Depends on:** 002
-- **Status:** To do
+- **Status:** In progress
 
 ## Goal
 

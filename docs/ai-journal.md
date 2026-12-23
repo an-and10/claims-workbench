@@ -167,3 +167,23 @@ Each entry says who decided. Nothing is added after the fact to look better.
   name. The reviewer caught it before Anand's review.
 - **Result:** The text is now sent as a parameter. The AI repeated the failure by hand and the name no
   longer appears in the log; no automated test covers this. All 54 tests pass. Waiting for Anand's review.
+
+## 2026-12-24: Task 002 approved, with feedback on complexity
+
+- **Asked:** Anand was asked to review the caseload API.
+- **Anand decided:** Approved, after reviewing each file. Their feedback: some methods, for example in
+  `CaseloadQuery.java`, are too complicated. Code should be simple enough for any developer to
+  understand.
+- **Result:** "Keep code simple" is now a rule in `backend/CLAUDE.md` and `frontend/CLAUDE.md`, which
+  every agent must follow. `CaseloadQuery.java` itself is not changed yet.
+
+## 2026-12-24: Simpler caseload query, and the caseload screen design
+
+- **Asked:** AI asked whether to simplify `CaseloadQuery.java`, where the market list comes from, and
+  when search runs.
+- **AI suggested:** Simplify now, keep the market list in one frontend file, and search on Enter.
+- **Anand decided:** Accepted all three, and approved the caseload screen design. No reasons given,
+  beyond their earlier feedback that the query was too complicated.
+- **Result:** The filters and sorting are now two readable queries in `ClaimRepository.java`, in place of
+  builder code. The AI's first two versions of the urgency sort failed the existing tests, and the
+  third passes all 54. React code starts with task 003.
