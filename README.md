@@ -5,7 +5,8 @@ React frontend.
 
 **Status:** in progress. The caseload screen works, with filters, sorting and paging. Each claim
 opens with its details and history, and its status can be changed. The liability total has an API but is
-not on the screen yet. Documents and messages are still to come.
+not on the screen yet. Messages are still to come. Documents are
+designed but not built.
 
 | Folder | Contents |
 |---|---|
@@ -59,6 +60,9 @@ To be written once the architecture is approved.
 
 ## Known gaps and next steps
 
+- **No document upload.** It is designed, but there was no time to build it
+  ([decision 024](docs/decisions/024-documents-designed-not-built.md)). This is the first next step. Files
+  would be stored on disk locally, and in S3 in production.
 - **No login.** Anyone who can reach the app can open every claim. Real use needs login and a check on
   who may see each claim ([decision 022](docs/decisions/022-all-claims-open-to-all-users.md)).
 - **The estimate is read only.** It cannot be corrected when a quote arrives

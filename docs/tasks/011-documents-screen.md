@@ -2,7 +2,7 @@
 
 - **Side:** frontend
 - **Depends on:** 005, 010
-- **Status:** To do
+- **Status:** Designed, not built, for lack of time ([decision 024](../decisions/024-documents-designed-not-built.md))
 
 ## Goal
 

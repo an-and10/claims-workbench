@@ -328,3 +328,14 @@ Each entry says who decided. Nothing is added after the fact to look better.
 - **What the AI got wrong:** Nothing blocking. The reviewer found that the contract did not say which
   claims count as open, and that a test still expected the old rule about reasons.
 - **Result:** Both are fixed. Waiting for Anand's review.
+
+## 2026-12-24: Tasks 007 and 008 approved, and documents left out
+
+- **Asked:** Anand was asked to approve both tasks, and to choose between building documents only or
+  documents and messages in the time left.
+- **AI suggested:** Documents only, because they show how a half-finished save is handled.
+- **Anand decided:** Approved both tasks after checking all the files and testing by hand. Overrode the
+  AI on scope: skip document upload, because time is very limited and the next part, messages, is more
+  important. Keep documents in the architecture and design.
+- **Result:** Recorded in decision 024. Tasks 010 and 011 are marked as designed but not built, and the
+  README lists the gap. Task 012, messages, is next.

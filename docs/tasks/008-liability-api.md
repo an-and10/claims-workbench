@@ -2,7 +2,7 @@
 
 - **Side:** backend
 - **Depends on:** 002
-- **Status:** In review
+- **Status:** Done, approved by Anand on 2026-12-24 after their own manual test
 
 ## Goal
 

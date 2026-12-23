@@ -18,6 +18,7 @@
 
 - **First working path:** tasks 001 to 003 go from the database to the screen.
 - **Core, built first:** 001 to 007 cover the two deeper features, caseload and status.
+- **Not built:** documents, tasks 010 and 011, for lack of time (decision 024). Their design stays.
 - **If time runs short:** tasks are cut from the end. Message depth goes first (decision 001).
 - **Before 003 and 005:** the screen designs `docs/screens/caseload.md` and `docs/screens/claim.md`
   are written with `/fe-design-screen`. They are documents, so they do not need Coding approval.

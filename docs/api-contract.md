@@ -153,6 +153,8 @@ Types: `CLAIM_RECEIVED`, `STATUS_CHANGED`, `DOCUMENT_ADDED`, `MESSAGE_SENT`, `ME
 
 ### Documents
 
+**Not built yet** ([decision 024](decisions/024-documents-designed-not-built.md)).
+
 `POST` is `multipart/form-data` with one part named `file`. Returns 201 with the document.
 Accepted: PDF, JPEG and PNG, up to 10 MB.
 

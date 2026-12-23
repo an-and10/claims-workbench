@@ -88,6 +88,41 @@ On a narrow screen, the two columns become one.
 - The buttons are disabled while a change is being sent, so a double click sends one request.
 - Afterwards, the claim and its history load again.
 
+## Messages (task 013)
+
+**Status:** draft, waiting for Anand's approval. The section sits below the history.
+
+```
+Messages
+Repairer [ Sample Garage v ]
+Message  [                                             ]
+         [                                             ]   [Send]
+
+You to Sample Garage              24 Dec 2026, 10:05   Sent
+Can you send an estimate?
+
+Sample Garage (simulated reply)   24 Dec 2026, 10:05
+Thank you. We will look at this claim.
+```
+
+- **Order:** oldest first, so it reads like a conversation.
+- **Sending, Sent and Failed** are shown in words. A failed message says "Failed. The repairer did not
+  get this message. You can send it again as a new message."
+- **New replies** appear without a page refresh. The page asks every 10 seconds, and stops when the
+  adjuster leaves the claim.
+- **Simulated replies** are always marked as simulated.
+- **Send** is disabled while a message is being sent. The box empties only after the message is saved.
+- An empty message is not sent. The page says "Write a message." by the box.
+
+| State | What the adjuster sees |
+|---|---|
+| Loading | "Loading messages..." |
+| No messages | "No messages yet." |
+| Messages fail to load | "We could not load the messages.", the reason and Try again. Messages already shown stay |
+| Repairers fail to load | "We could not load the repairers." and Try again. The thread still shows |
+| Send fails | The API's message. The text stays |
+| No answer to a send | "We could not confirm this was sent. Send it again: it will not be sent twice." The text stays |
+
 ## States
 
 The claim and its history load separately, so one can fail without hiding the other.
@@ -119,7 +154,8 @@ When a status change is sent (task 007):
 - `GET /claims/{id}`: all fields. `version` is not shown, but is sent with a status change
 - `GET /claims/{id}/events`: all fields except `type`
 - `POST /claims/{id}/status-changes`, in task 007
-- Documents in task 011, messages in task 013
+- Messages in task 013. Documents in task 011, which is not built yet
+  ([decision 024](../decisions/024-documents-designed-not-built.md))
 
 Nothing is missing from the contract.
 
