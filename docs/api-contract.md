@@ -63,6 +63,7 @@ requests ([decision 006](decisions/006-separate-requests-for-claim-screen.md)).
 ### GET /claims
 
 Filters, all optional: `status`, `type`, `market`, `search` (claim number or claimant name).
+An unknown `market` returns an empty list, because the market names are not settled yet.
 Sorting: `sort=urgency` (default, most overdue first, then closest to the limit, closed last) or
 `sort=newest` (most recently received first).
 Paging: `page` from 0, `size` default 20, maximum 100.

@@ -2,7 +2,7 @@
 
 - **Side:** backend
 - **Depends on:** 001
-- **Status:** To do
+- **Status:** In review
 
 ## Goal
 
@@ -27,7 +27,7 @@ The caseload can be read, filtered and sorted with the most urgent claims first.
 
 ## Done when
 
-- [ ] The real reply matches the contract
-- [ ] Unit tests cover due dates, overdue and outstanding, including closed claims
-- [ ] Tests cover sorting by urgency, each filter, and an invalid filter value returning 400
-- [ ] Reviewer agent has no open blocking findings
+- [x] The real reply matches the contract
+- [x] Unit tests cover due dates, overdue and outstanding, including closed claims
+- [x] Tests cover sorting by urgency, each filter, and an invalid filter value returning 400
+- [x] Reviewer agent has no open blocking findings

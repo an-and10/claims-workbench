@@ -147,3 +147,23 @@ Each entry says who decided. Nothing is added after the fact to look better.
 - **Anand decided:** Approved, after running it on their own database: all tables and scripts ran
   well, and they found no issues.
 - **Result:** Task 001 is done. Task 002, the caseload API, is next.
+
+## 2026-12-24: Unknown markets, and how deep to test odd input
+
+- **Asked:** AI asked what should happen when someone filters by a market that does not exist.
+- **AI suggested:** Return an empty list for now, over a clear error that needs a fixed list of markets.
+- **Anand decided:** Accepted the empty list. Also redirected the AI: do not focus too much on
+  vulnerabilities, odd input or unusual characters.
+- **Result:** The API contract says so. From task 003, agents focus on the adjuster's main path,
+  business rules and the failures in the architecture. Basic input checks stay.
+
+## 2026-12-24: Task 002, caseload API
+
+- **Asked:** The developer, tester and reviewer agents were asked to build and check task 002.
+- **AI produced:** `GET /api/claims` with urgency sorting, filters, search and paging, plus the shared
+  error format.
+- **What the AI got wrong:** The tester found that accented names could be missed in a search. The AI's
+  fix for that put the search text inside the SQL, so a failed query would have logged a claimant's
+  name. The reviewer caught it before Anand's review.
+- **Result:** The text is now sent as a parameter. The AI repeated the failure by hand and the name no
+  longer appears in the log; no automated test covers this. All 54 tests pass. Waiting for Anand's review.
