@@ -1,20 +1,10 @@
-import { describeDue, formatDate, formatMoney } from '../utils/format.js';
-import { MARKETS, STATUSES, TYPES } from '../utils/labels.js';
+import { formatDate, formatMoney } from '../utils/format.js';
 
-export function ClaimDetails({ claim, now }) {
+export function ClaimDetails({ claim }) {
   const { claimant, policy, motorDetails, propertyDetails } = claim;
 
   return (
     <>
-      <ul className="claim-facts">
-        <li>
-          <strong>{STATUSES[claim.status]}</strong>
-        </li>
-        <li className={claim.overdue ? 'overdue' : ''}>{describeDue(claim, now)}</li>
-        <li>{TYPES[claim.type]}</li>
-        <li>{MARKETS[claim.market]}</li>
-      </ul>
-
       <dl className="amounts">
         <Amount label="Outstanding" money={claim.outstanding} />
         <Amount label="Estimated" money={claim.estimatedCost} />

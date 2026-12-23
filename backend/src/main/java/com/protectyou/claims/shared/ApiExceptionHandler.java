@@ -63,12 +63,6 @@ class ApiExceptionHandler extends ResponseEntityExceptionHandler {
     }
 
     @ExceptionHandler
-    ResponseEntity<Object> handleInvalidInput(InvalidInputException exception) {
-        InvalidField fieldError = new InvalidField(exception.getField(), exception.getMessage());
-        return reply(HttpStatus.BAD_REQUEST, new ApiError(Code.INVALID_INPUT, INVALID_VALUES, List.of(fieldError)));
-    }
-
-    @ExceptionHandler
     ResponseEntity<Object> handleMoveNotAllowed(MoveNotAllowedException exception) {
         return reply(HttpStatus.CONFLICT, new ApiError(Code.MOVE_NOT_ALLOWED, exception.getMessage(), List.of()));
     }

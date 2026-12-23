@@ -1,10 +1,13 @@
 import { Link, useLocation, useParams } from 'react-router';
 import { useLoad } from '../hooks/useLoad.js';
+import { useStatusChange } from '../hooks/useStatusChange.js';
 import { API_PATHS } from '../utils/constants.js';
 import { formatTime } from '../utils/format.js';
 import { ClaimDetails } from './ClaimDetails.jsx';
+import { ClaimFacts } from './ClaimFacts.jsx';
 import { ClaimHistory } from './ClaimHistory.jsx';
 import { LoadError } from './LoadError.jsx';
+import { StatusChange } from './StatusChange.jsx';
 
 export function ClaimPage() {
   const { id } = useParams();
@@ -27,9 +30,16 @@ function Claim({ id }) {
   const claim = useLoad(API_PATHS.CLAIM(id));
   const history = useLoad(API_PATHS.CLAIM_HISTORY(id));
 
-  function refresh() {
+  function reload() {
     claim.reload();
     history.reload();
+  }
+
+  const statusChange = useStatusChange(id, reload);
+
+  function refresh() {
+    statusChange.clearResult();
+    reload();
   }
 
   if (claim.error?.code === 'NOT_FOUND') {
@@ -59,7 +69,13 @@ function Claim({ id }) {
         )}
       </div>
 
-      {claim.data && <ClaimDetails claim={claim.data} now={claim.updatedAt} />}
+      {claim.data && (
+        <>
+          <ClaimFacts claim={claim.data} now={claim.updatedAt} />
+          <StatusChange claim={claim.data} loading={claim.loading} statusChange={statusChange} />
+          <ClaimDetails claim={claim.data} />
+        </>
+      )}
       <ClaimHistory history={history} />
     </>
   );

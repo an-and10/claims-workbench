@@ -13,7 +13,6 @@ import java.time.ZoneOffset;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
-import org.junit.jupiter.params.provider.ValueSource;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
@@ -61,7 +60,7 @@ class StatusChangeApiTest {
                           "dueAt": "2027-01-03T09:00:00Z",
                           "overdue": false,
                           "outstanding": { "amount": "1250.00", "currency": "INR" },
-                          "allowedMoves": [{ "toStatus": "CLOSED", "reasonRequired": false }]
+                          "allowedMoves": [{ "toStatus": "CLOSED" }]
                         }
                         """));
     }
@@ -72,10 +71,11 @@ class StatusChangeApiTest {
             "IN_REVIEW, WAITING,   ,                 Moved from In review to Waiting",
             "WAITING,   IN_REVIEW, ,                 Moved from Waiting to In review",
             "IN_REVIEW, APPROVED,  ,                 Moved from In review to Approved",
+            "IN_REVIEW, REJECTED,  ,                 Moved from In review to Rejected",
             "IN_REVIEW, REJECTED,  Not covered.,     Moved from In review to Rejected",
             "APPROVED,  CLOSED,    ,                 Moved from Approved to Closed",
             "REJECTED,  CLOSED,    ,                 Moved from Rejected to Closed",
-            "CLOSED,    IN_REVIEW, More damage.,     Moved from Closed to In review"
+            "CLOSED,    IN_REVIEW, ,                 Moved from Closed to In review"
     })
     void everyAllowedMoveAddsOneHistoryLine(String from, String to, String reason, String summary) throws Exception {
         addClaim(from);
@@ -112,28 +112,6 @@ class StatusChangeApiTest {
         assertNothingSaved("NEW");
     }
 
-    @ParameterizedTest
-    @ValueSource(strings = {
-            "{ \"toStatus\": \"REJECTED\", \"version\": 3 }",
-            "{ \"toStatus\": \"REJECTED\", \"reason\": \"  \", \"version\": 3 }"
-    })
-    void rejectingWithoutAReasonIsRefused(String request) throws Exception {
-        addClaim("IN_REVIEW");
-
-        assertReasonMissing(changeStatus(request));
-        assertNothingSaved("IN_REVIEW");
-    }
-
-    @Test
-    void reopeningWithoutAReasonIsRefused() throws Exception {
-        addClaim("CLOSED");
-
-        assertReasonMissing(changeStatus("""
-                { "toStatus": "IN_REVIEW", "version": 3 }
-                """));
-        assertNothingSaved("CLOSED");
-    }
-
     @Test
     void outOfDateVersionIsRefused() throws Exception {
         addClaim("IN_REVIEW");
@@ -144,13 +122,13 @@ class StatusChangeApiTest {
         assertNothingSaved("IN_REVIEW");
     }
 
-    /** From Closed, the first move is not allowed and the second one needs a reason. */
-    @ParameterizedTest
-    @ValueSource(strings = {"APPROVED", "IN_REVIEW"})
-    void outOfDateVersionIsReportedBeforeAnyOtherProblem(String toStatus) throws Exception {
+    @Test
+    void outOfDateVersionIsReportedBeforeAMoveThatIsNotAllowed() throws Exception {
         addClaim("CLOSED");
 
-        assertClaimChanged(changeStatus("{ \"toStatus\": \"" + toStatus + "\", \"version\": 2 }"));
+        assertClaimChanged(changeStatus("""
+                { "toStatus": "APPROVED", "version": 2 }
+                """));
     }
 
     @Test
@@ -183,17 +161,6 @@ class StatusChangeApiTest {
         return mvc.perform(post("/api/claims/" + CLAIM + "/status-changes")
                 .contentType(MediaType.APPLICATION_JSON)
                 .content(request));
-    }
-
-    private void assertReasonMissing(ResultActions reply) throws Exception {
-        reply.andExpect(status().isBadRequest())
-                .andExpect(content().json("""
-                        {
-                          "code": "INVALID_INPUT",
-                          "message": "Some values are not valid. Correct them and try again.",
-                          "fieldErrors": [{ "field": "reason", "message": "Give a reason." }]
-                        }
-                        """, JsonCompareMode.STRICT));
     }
 
     private void assertClaimChanged(ResultActions reply) throws Exception {

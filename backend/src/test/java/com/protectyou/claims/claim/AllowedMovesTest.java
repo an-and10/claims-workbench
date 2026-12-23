@@ -13,40 +13,37 @@ import org.junit.jupiter.api.Test;
 /** The expected moves are the table in section 2 of architecture.md. */
 class AllowedMovesTest {
 
-    private static final boolean NO_REASON = false;
-    private static final boolean REASON = true;
-
     @Test
     void newClaimCanOnlyGoToReview() {
-        assertMoves(NEW, new AllowedMove(IN_REVIEW, NO_REASON));
+        assertMoves(NEW, new AllowedMove(IN_REVIEW));
     }
 
     @Test
-    void claimInReviewCanWaitOrBeDecidedAndRejectingNeedsAReason() {
+    void claimInReviewCanWaitOrBeDecided() {
         assertMoves(IN_REVIEW,
-                new AllowedMove(APPROVED, NO_REASON),
-                new AllowedMove(REJECTED, REASON),
-                new AllowedMove(WAITING, NO_REASON));
+                new AllowedMove(APPROVED),
+                new AllowedMove(REJECTED),
+                new AllowedMove(WAITING));
     }
 
     @Test
     void waitingClaimCanOnlyGoBackToReview() {
-        assertMoves(WAITING, new AllowedMove(IN_REVIEW, NO_REASON));
+        assertMoves(WAITING, new AllowedMove(IN_REVIEW));
     }
 
     @Test
     void approvedClaimCanOnlyBeClosed() {
-        assertMoves(APPROVED, new AllowedMove(CLOSED, NO_REASON));
+        assertMoves(APPROVED, new AllowedMove(CLOSED));
     }
 
     @Test
     void rejectedClaimCanOnlyBeClosed() {
-        assertMoves(REJECTED, new AllowedMove(CLOSED, NO_REASON));
+        assertMoves(REJECTED, new AllowedMove(CLOSED));
     }
 
     @Test
-    void closedClaimCanOnlyBeReopenedWithAReason() {
-        assertMoves(CLOSED, new AllowedMove(IN_REVIEW, REASON));
+    void closedClaimCanOnlyBeReopened() {
+        assertMoves(CLOSED, new AllowedMove(IN_REVIEW));
     }
 
     private static void assertMoves(ClaimStatus from, AllowedMove... expected) {

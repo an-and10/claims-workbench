@@ -11,7 +11,7 @@ A claim's status can be changed safely, following the rules.
 ## In scope
 
 - `POST /claims/{id}/status-changes`
-- Allowed moves, required reasons and the version check
+- Allowed moves and the version check
 - Status and history line saved in one transaction
 
 ## Out of scope
@@ -27,7 +27,7 @@ A claim's status can be changed safely, following the rules.
 ## Done when
 
 - [x] The real reply matches the contract
-- [x] Tests cover a valid move, a move that is not allowed, and a missing reason
+- [x] Tests cover a valid move, and a move that is not allowed
 - [x] A test shows an out-of-date version is refused with `CLAIM_CHANGED` and nothing is saved
 - [x] A test shows two changes at the same moment cannot both succeed
 - [x] A test shows a failure halfway saves neither the status nor the history line

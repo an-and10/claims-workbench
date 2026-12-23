@@ -1,7 +1,6 @@
 package com.protectyou.claims.claim;
 
 import com.protectyou.claims.shared.ClaimChangedException;
-import com.protectyou.claims.shared.InvalidInputException;
 import com.protectyou.claims.shared.MoveNotAllowedException;
 import java.time.Clock;
 import java.time.Instant;
@@ -48,12 +47,9 @@ class StatusChangeService {
     }
 
     private void checkMove(ClaimStatus from, StatusChangeRequest request) {
-        AllowedMove move = AllowedMoves.from(from).stream()
-                .filter(allowed -> allowed.toStatus() == request.toStatus())
-                .findFirst()
-                .orElseThrow(() -> moveNotAllowed(from, request.toStatus()));
-        if (move.reasonRequired() && request.reason() == null) {
-            throw new InvalidInputException("reason", "Give a reason.");
+        boolean allowed = AllowedMoves.from(from).contains(AllowedMove.to(request.toStatus()));
+        if (!allowed) {
+            throw moveNotAllowed(from, request.toStatus());
         }
     }
 

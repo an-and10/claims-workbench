@@ -27,11 +27,16 @@ class ClaimRules {
         return dueAt != null && clock.instant().isAfter(dueAt);
     }
 
+    /** We may still have to pay on an open claim. A rejected claim is not open, even before it is closed. */
+    boolean isOpen(ClaimStatus status) {
+        return switch (status) {
+            case NEW, IN_REVIEW, WAITING, APPROVED -> true;
+            case REJECTED, CLOSED -> false;
+        };
+    }
+
     /** What we may still have to pay: never below zero, and nothing for rejected or closed claims. */
     BigDecimal outstanding(ClaimStatus status, BigDecimal estimatedCost, BigDecimal paid) {
-        return switch (status) {
-            case NEW, IN_REVIEW, WAITING, APPROVED -> estimatedCost.subtract(paid).max(BigDecimal.ZERO);
-            case REJECTED, CLOSED -> BigDecimal.ZERO;
-        };
+        return isOpen(status) ? estimatedCost.subtract(paid).max(BigDecimal.ZERO) : BigDecimal.ZERO;
     }
 }

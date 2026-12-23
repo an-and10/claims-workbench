@@ -1,5 +1,6 @@
 package com.protectyou.claims.claim;
 
+import java.util.List;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
@@ -40,4 +41,6 @@ interface ClaimRepository extends JpaRepository<Claim, Long> {
     Page<Claim> findMostUrgentFirst(long adjusterId, ClaimStatus status, ClaimType type, String market, String search,
             long newSeconds, long inReviewSeconds, long waitingSeconds, long approvedSeconds, long rejectedSeconds,
             Pageable page);
+
+    List<Claim> findByAdjusterId(long adjusterId);
 }

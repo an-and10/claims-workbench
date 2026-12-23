@@ -83,9 +83,8 @@ On a narrow screen, the two columns become one.
 | Rejected | Reject |
 | Closed | Close claim |
 
-- A move that needs no reason is sent at once.
-- A move that needs a reason (Reject and Reopen) opens a small form under the buttons, with a reason
-  box, a confirm button and Cancel.
+- Every move is sent at once. No reason is asked for
+  ([decision 023](../decisions/023-no-reasons-for-now.md)).
 - The buttons are disabled while a change is being sent, so a double click sends one request.
 - Afterwards, the claim and its history load again.
 
@@ -111,9 +110,9 @@ When a status change is sent (task 007):
 
 | What happened | What the adjuster sees |
 |---|---|
-| Someone changed the claim first | The API's message. The newer claim is loaded, nothing is saved, and a typed reason stays |
+| Someone changed the claim first | The API's message. The newer claim is loaded, and nothing is saved |
 | The move is no longer allowed | The API's message, and the claim loads again |
-| No answer in 10 seconds | "We could not confirm this was saved." The claim loads again, and a typed reason stays |
+| No answer in 10 seconds | "We could not confirm this was saved." The claim loads again |
 
 ## API used
 
@@ -127,5 +126,5 @@ Nothing is missing from the contract.
 ## Choices made by Anand
 
 - **One page, no tabs.** Extra tabs holding only a few records would add design overhead.
-- **The reason form is part of the page, not a popup.** Popups are for warnings, alerts and
-  information. A form on the page adds value to the user journey.
+- **Forms are part of the page, not popups.** Popups are for warnings, alerts and information. A form
+  on the page adds value to the user journey. The reason form itself is left out for now.

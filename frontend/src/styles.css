@@ -94,6 +94,18 @@ button:disabled {
   outline-offset: 2px;
 }
 
+/* Outstanding total */
+
+.liability {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  min-height: 36px;
+  margin-bottom: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
 /* Filters */
 
 .filters {
@@ -239,6 +251,31 @@ th {
   list-style: none;
 }
 
+.status-change {
+  display: grid;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.status-change .error {
+  margin: 0;
+}
+
+.moves {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.moves h2 {
+  margin: 0 8px 0 0;
+}
+
+.moves p {
+  margin-left: 8px;
+}
+
 .amounts {
   display: flex;
   flex-wrap: wrap;
@@ -301,6 +338,11 @@ th {
 
   .app-header {
     padding: 12px 16px;
+  }
+
+  /* Room for two lines, so the page does not move when the total appears. */
+  .liability {
+    min-height: 44px;
   }
 
   .filters form label {

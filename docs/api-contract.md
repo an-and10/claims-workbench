@@ -22,7 +22,7 @@ Every error uses this shape. `message` is written for an adjuster. `fieldErrors`
 {
   "code": "MOVE_NOT_ALLOWED",
   "message": "This claim is closed, so it cannot be approved. Reopen it first.",
-  "fieldErrors": [{ "field": "reason", "message": "Give a reason." }]
+  "fieldErrors": [{ "field": "text", "message": "Write a message." }]
 }
 ```
 
@@ -111,9 +111,9 @@ Paging: `page` from 0, `size` default 20, maximum 100.
   "motorDetails": { "vehicleRegistration": "SAMPLE-1", "vehicleModel": "Sample model" },
   "propertyDetails": null,
   "allowedMoves": [
-    { "toStatus": "APPROVED", "reasonRequired": false },
-    { "toStatus": "REJECTED", "reasonRequired": true },
-    { "toStatus": "WAITING", "reasonRequired": false }
+    { "toStatus": "APPROVED" },
+    { "toStatus": "REJECTED" },
+    { "toStatus": "WAITING" }
   ]
 }
 ```
@@ -132,6 +132,8 @@ Paging: `page` from 0, `size` default 20, maximum 100.
 ```
 
 - `version` is the one the adjuster was looking at.
+- `reason` is optional for every move, and is saved in the history if sent. The screen does not ask for
+  one yet ([decision 023](decisions/023-no-reasons-for-now.md)).
 - Returns 200 with the updated claim, in the same shape as `GET /claims/{id}`.
 - Status and history line are saved together, or not at all.
 - Errors: `INVALID_INPUT`, `NOT_FOUND`, `MOVE_NOT_ALLOWED`, `CLAIM_CHANGED`.
@@ -198,6 +200,8 @@ Upload errors: `INVALID_INPUT`, `NOT_FOUND`, `FILE_TOO_LARGE`, `FILE_TYPE_NOT_AL
 ### GET /liability-summary
 
 One total in INR. `approvedPart` is included in `outstanding`, not added to it.
+It covers the adjuster's whole caseload, not the current filters. `openClaims` counts New, In review,
+Waiting and Approved.
 
 ```json
 { "currency": "INR", "outstanding": "48200.00", "approvedPart": "12500.00", "openClaims": 23 }

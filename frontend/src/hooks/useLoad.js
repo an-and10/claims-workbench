@@ -37,6 +37,7 @@ export function useLoad(path) {
   }, [path, reloadCount]);
 
   function reload() {
+    setLoading(true); // At once, so buttons that wait for the new data stay disabled.
     setReloadCount((count) => count + 1);
   }
 

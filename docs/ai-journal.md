@@ -296,3 +296,35 @@ Each entry says who decided. Nothing is added after the fact to look better.
   screen, so that they can check the status rules there.
 - **Result:** Task 006 is done. The buttons are task 007, which is next. Whether to limit the length of a
   reason is still open.
+
+## 2026-12-24: No reasons for status changes
+
+- **Asked:** AI asked whether to save a reason that is not required, and whether to limit its length.
+- **AI suggested:** Yes to both.
+- **Anand decided:** Agreed with both ideas, but went further and cut reasons from this version. Their
+  reason: they are not needed in the current scope, and would mean building a form.
+- **Result:** Reject and Reopen are now one click, and the backend no longer requires a reason. This
+  undoes part of tasks 006 and 007 and of the approved claim screen. It is recorded in decision 023, and
+  the README lists it as a known gap. No length limit was added, because the screen sends no reason.
+
+## 2026-12-24: Task 007, status buttons, tested by Anand
+
+- **Asked:** The developer, tester and reviewer agents were asked to build and check task 007.
+- **AI produced:** One button for each move the backend allows, with a clear message for every outcome.
+- **What the AI got wrong:** A quick double click on Resume review also approved the claim, because the
+  Approve button appeared in the same place. The developer agent found and fixed this. The tester then
+  found that a slow triple click still did it.
+- **Anand decided:** Tested the whole status cycle by hand, and all of it passed. They had seen some of
+  the review findings themselves. They chose to fix only the readability point, and to skip the other
+  four as not needed in this scope.
+- **Result:** That point is fixed. The AI also raised the wait after a click to 0.8 seconds for the
+  triple click. The skipped points that affect adjusters are listed in the task file.
+
+## 2026-12-24: Task 008, liability summary API
+
+- **Asked:** The developer and reviewer agents were asked to build and check task 008.
+- **AI produced:** One INR total for the caseload, the approved part, and the number of open claims. It
+  uses the same rule as the caseload, so the two cannot disagree.
+- **What the AI got wrong:** Nothing blocking. The reviewer found that the contract did not say which
+  claims count as open, and that a test still expected the old rule about reasons.
+- **Result:** Both are fixed. Waiting for Anand's review.

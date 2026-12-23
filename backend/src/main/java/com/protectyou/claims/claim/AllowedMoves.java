@@ -13,10 +13,10 @@ final class AllowedMoves {
             case NEW, WAITING -> List.of(AllowedMove.to(ClaimStatus.IN_REVIEW));
             case IN_REVIEW -> List.of(
                     AllowedMove.to(ClaimStatus.APPROVED),
-                    AllowedMove.withReasonTo(ClaimStatus.REJECTED),
+                    AllowedMove.to(ClaimStatus.REJECTED),
                     AllowedMove.to(ClaimStatus.WAITING));
             case APPROVED, REJECTED -> List.of(AllowedMove.to(ClaimStatus.CLOSED));
-            case CLOSED -> List.of(AllowedMove.withReasonTo(ClaimStatus.IN_REVIEW));
+            case CLOSED -> List.of(AllowedMove.to(ClaimStatus.IN_REVIEW));
         };
     }
 }

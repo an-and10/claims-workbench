@@ -7,6 +7,25 @@ export const STATUSES = {
   CLOSED: 'Closed',
 };
 
+// The words on the button for each move, by the status it moves to.
+const MOVES = {
+  WAITING: 'Mark as waiting',
+  APPROVED: 'Approve',
+  REJECTED: 'Reject',
+  CLOSED: 'Close claim',
+};
+
+// A move to "In review" is worded by the status it comes from.
+const MOVES_TO_REVIEW = {
+  NEW: 'Start review',
+  WAITING: 'Resume review',
+  CLOSED: 'Reopen',
+};
+
+export function getMoveLabel(fromStatus, toStatus) {
+  return toStatus === 'IN_REVIEW' ? MOVES_TO_REVIEW[fromStatus] : MOVES[toStatus];
+}
+
 export const TYPES = {
   MOTOR: 'Motor',
   PROPERTY: 'Property',

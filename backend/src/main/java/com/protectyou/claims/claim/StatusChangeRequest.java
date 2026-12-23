@@ -2,7 +2,7 @@ package com.protectyou.claims.claim;
 
 import jakarta.validation.constraints.NotNull;
 
-/** The move an adjuster asks for. The version is the one of the claim they were looking at. */
+/** The move an adjuster asks for. The version is the one of the claim they were looking at. A reason is optional. */
 record StatusChangeRequest(
         @NotNull(message = "Choose a status.")
         ClaimStatus toStatus,

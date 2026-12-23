@@ -23,5 +23,6 @@ attention.
 ## Consequences
 
 - The rules are one table of allowed moves, kept in the backend only.
-- Rejecting and reopening need a reason.
+- Rejecting and reopening were planned to need a reason. [Decision 023](023-no-reasons-for-now.md)
+  leaves that out for now.
 - A mistaken approval can only be undone by closing and then reopening the claim.
