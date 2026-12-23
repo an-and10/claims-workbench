@@ -4,8 +4,9 @@
 
 ## 1. Scope
 
-All five features in the brief are built. Two go deeper than the rest.
-See [decision 001](decisions/001-scope.md).
+All five features in the brief are designed. Four are built, two of them deeper than the rest
+([decision 001](decisions/001-scope.md)). Documents are not built, for lack of time
+([decision 024](decisions/024-documents-designed-not-built.md)).
 
 | Feature | Depth | What it covers |
 |---|---|---|

@@ -387,3 +387,28 @@ Each entry says who decided. Nothing is added after the fact to look better.
 - **Result:** The findings above are fixed. The tester stopped the running app with messages still waiting,
   and all were delivered once after a restart. It found no defects. Waiting for Anand's manual test and
   review.
+
+## 2026-12-24: Tasks 012 and 013 approved
+
+- **Asked:** Anand was asked to test and approve messages, and to decide on three open choices.
+- **AI suggested:** Change the history line from "Message sent to" to "Message to", because it also shows
+  for messages that later fail. Keep the other two: no repairer chosen at first with both trades listed,
+  and closed claims can be messaged.
+- **Anand decided:** Approved both tasks as fine for the scope, with no further changes. The history
+  wording stays, and so do the other two choices.
+- **Result:** The history wording is listed in the README as a known gap. The build is finished, and the
+  README and the walkthrough come next.
+
+## 2026-12-24: Anand's reflection on working with AI
+
+Anand's own view, with the wording tidied by the AI. The AI suggested the point about cost, from earlier
+entries, and Anand agreed:
+
+- **Pace:** it saved time and improved productivity.
+- **Quality:** it helped to find edge cases and more business use cases.
+- **Design:** it helped to work out the best possible architecture for the problem, along with the
+  trade-offs that came with each choice.
+- **Cost:** it also took time to correct. It started coding before there was a plan, and its caseload
+  query was too complicated and had to be simplified.
+
+The entries above show where the AI was wrong or overruled.

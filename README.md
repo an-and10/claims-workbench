@@ -11,11 +11,11 @@ repairers, who are simulated. Documents are designed but not built.
 |---|---|
 | `backend/` | Java 21 and Spring Boot project, with its agents and skills |
 | `frontend/` | React 19 project, with its agents and skills |
-| `docs/` | [Workflow](docs/workflow.md), [approvals](docs/approvals.md), [AI journal](docs/ai-journal.md), task template |
+| `docs/` | [Workflow](docs/workflow.md), [approvals](docs/approvals.md), [AI journal](docs/ai-journal.md), [architecture](docs/architecture.md), [API contract](docs/api-contract.md), tasks and decisions |
 
 ## Run locally
 
-You need Java 21, Maven, Node.js 20 and PostgreSQL (built with version 17).
+You need Java 21, Maven, Node.js 20.19 or later, and PostgreSQL (built with version 17).
 
 1. Create two empty databases: `claims_workbench` for the app, and `claims_workbench_test` for the
    tests.
@@ -60,6 +60,9 @@ has the options and trade-offs behind each choice. The main ones:
 
 | Decision | Why | What it costs |
 |---|---|---|
+| Spring Boot | Transactions, validation and scheduled jobs are built in, and this app needs all three | More setup than a small framework |
+| React | The claim screen has parts that load, fail and refresh separately, which suits components | Routing and data loading are up to us |
+| [PostgreSQL](docs/decisions/007-postgresql.md) | Claims data is strongly linked, and it is close to production | It must be installed to run the app |
 | [One backend service](docs/decisions/004-one-service-by-business-area.md), divided into claims and messages | Simple to run, and one transaction can cover related changes | The parts cannot be scaled separately |
 | [A dedicated request for status changes](docs/decisions/005-dedicated-status-change-request.md) | All the rules for moving a claim are in one place, on the backend | One more endpoint |
 | [Refuse a change based on an out-of-date claim](docs/decisions/019-refuse-stale-updates.md) | Nobody silently undoes a colleague's decision | Sometimes an adjuster repeats a step |
@@ -81,6 +84,8 @@ has the options and trade-offs behind each choice. The main ones:
 - **No reason when rejecting or reopening a claim.** The history does not say why. The API already
   accepts an optional reason, so the next step is a form for it
   ([decision 023](docs/decisions/023-no-reasons-for-now.md)).
+- **The history does not show a failed delivery.** It says "Message sent to" as soon as a message is saved.
+  The conversation shows whether it was sent or failed.
 - **One running copy of the backend.** With two copies, both could deliver the same message. The next step
   is to let each copy lock the messages it takes.
 - **No automated frontend tests.** With limited time, automated tests cover the backend, where the
