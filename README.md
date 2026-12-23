@@ -3,10 +3,9 @@
 A claims workbench for insurance adjusters, built with a Spring Boot backend and a
 React frontend.
 
-**Status:** in progress. The caseload screen works, with filters, sorting and paging. Each claim
-opens with its details and history, and its status can be changed. The liability total has an API but is
-not on the screen yet. Messages are still to come. Documents are
-designed but not built.
+**What works:** a caseload with filters, sorting, paging and the total still outstanding. Each claim
+opens with its details and history. Adjusters can change its status and exchange messages with
+repairers, who are simulated. Documents are designed but not built.
 
 | Folder | Contents |
 |---|---|
@@ -56,7 +55,19 @@ The [AI journal](docs/ai-journal.md) has the full record, including what the AI 
 
 ## Key design decisions
 
-To be written once the architecture is approved.
+The [architecture](docs/architecture.md) gives the full picture, and [docs/decisions](docs/decisions)
+has the options and trade-offs behind each choice. The main ones:
+
+| Decision | Why | What it costs |
+|---|---|---|
+| [One backend service](docs/decisions/004-one-service-by-business-area.md), divided into claims and messages | Simple to run, and one transaction can cover related changes | The parts cannot be scaled separately |
+| [A dedicated request for status changes](docs/decisions/005-dedicated-status-change-request.md) | All the rules for moving a claim are in one place, on the backend | One more endpoint |
+| [Refuse a change based on an out-of-date claim](docs/decisions/019-refuse-stale-updates.md) | Nobody silently undoes a colleague's decision | Sometimes an adjuster repeats a step |
+| [Save messages first, deliver in the background](docs/decisions/015-deliver-messages-in-background.md) | A slow repairer never blocks the adjuster, and a restart loses nothing | A delivery status and a background job |
+| [A unique ID on each message](docs/decisions/018-unique-message-id.md) | Trying again after a lost reply never saves the message twice | One extra field and a database rule |
+| [The page asks for new messages every 10 seconds](docs/decisions/016-page-checks-for-messages.md) | Simple, and fast enough for this work | A reply can show up to 10 seconds late |
+| [Liability counts every open claim](docs/decisions/013-liability-counts-open-claims.md) | It shows what may still have to be paid: estimate minus paid | It is an estimate, not a final amount |
+| [Our own data loading, in JavaScript](docs/decisions/012-own-data-loading.md) | Few libraries, and every line can be explained | We handle errors and late replies ourselves |
 
 ## Known gaps and next steps
 
@@ -70,9 +81,11 @@ To be written once the architecture is approved.
 - **No reason when rejecting or reopening a claim.** The history does not say why. The API already
   accepts an optional reason, so the next step is a form for it
   ([decision 023](docs/decisions/023-no-reasons-for-now.md)).
+- **One running copy of the backend.** With two copies, both could deliver the same message. The next step
+  is to let each copy lock the messages it takes.
 - **No automated frontend tests.** With limited time, automated tests cover the backend, where the
   business rules are. Anand tests each screen by hand
   ([decision 021](docs/decisions/021-no-automated-frontend-tests.md)). Next step: add tests for the main
   screens.
-
-More to be added during the build.
+- **Local use only.** The page makes message IDs with a browser feature that works only on `localhost` or
+  HTTPS, so a deployed version needs HTTPS.

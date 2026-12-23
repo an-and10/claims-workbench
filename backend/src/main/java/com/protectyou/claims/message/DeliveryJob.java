@@ -24,7 +24,10 @@ class DeliveryJob {
         this.store = store;
     }
 
-    /** The next run starts only after this one has finished, so two runs never deliver the same message. */
+    /**
+     * The next run starts only after this one has finished, so two runs never deliver the same message.
+     * This assumes one running copy of the app.
+     */
     @Scheduled(initialDelayString = "${messages.delivery-interval}", fixedDelayString = "${messages.delivery-interval}")
     void deliverWaitingMessages() {
         for (Message message : messages.findByDeliveryStatusOrderById(DeliveryStatus.SENDING)) {
@@ -32,6 +35,7 @@ class DeliveryJob {
                 deliver(message);
             } catch (RuntimeException exception) {
                 // The result was not saved, so the message is still Sending and the next run takes it again.
+                // This does not count as one of the 3 attempts.
                 log.error("Could not save the delivery result of message {}", message.getId(), exception);
             }
         }

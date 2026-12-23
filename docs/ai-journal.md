@@ -356,3 +356,34 @@ Each entry says who decided. Nothing is added after the fact to look better.
 - **Anand decided:** Approved without changes. Their reason: it is simple and solid, with nothing
   challenging to discuss.
 - **Result:** Task 013 starts once the messages API is ready.
+
+## 2026-12-24: Task 009 approved
+
+- **Asked:** Anand was asked to test and approve the liability total on the caseload.
+- **Anand decided:** Approved after testing it by hand.
+- **Result:** Task 009 is done. Anand asked to start task 013, messages on the claim screen. It is built
+  against the agreed API contract while the messages API is still being finished.
+
+## 2026-12-24: When the simulated reply arrives
+
+- **Asked:** The API saves the simulated reply at the moment of delivery, while the design said a few
+  seconds later. AI asked which one to keep.
+- **AI suggested:** Keep the simpler code and correct the design, because the adjuster still sees the
+  reply a few seconds after sending.
+- **Anand decided:** Accepted.
+- **Result:** Section 8 of the architecture is corrected.
+
+## 2026-12-24: Tasks 012 and 013, messages
+
+- **Asked:** The developer, tester and reviewer agents were asked to build and check the messages API, and
+  the developer and reviewer agents the messages screen.
+- **AI produced:** Messages that are saved at once and delivered in the background, a simulated repairer
+  that replies, and a conversation on the claim screen that updates by itself.
+- **What the AI got wrong:** Nothing blocking in the two reviews. They found that a server error did not
+  say the message was not sent, that "Loading messages..." kept coming back while the backend was down,
+  that two input checks had no test, and that one comment promised too much about replacing the simulator.
+- **Choices Anand has not reviewed yet:** no repairer is chosen at first, repairers of both trades are
+  listed for every claim, and closed claims can still be messaged.
+- **Result:** The findings above are fixed. The tester stopped the running app with messages still waiting,
+  and all were delivered once after a restart. It found no defects. Waiting for Anand's manual test and
+  review.

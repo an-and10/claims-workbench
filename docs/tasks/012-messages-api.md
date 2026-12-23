@@ -2,7 +2,7 @@
 
 - **Side:** backend
 - **Depends on:** 004
-- **Status:** In progress
+- **Status:** In review
 
 ## Goal
 
@@ -29,9 +29,9 @@ A message to a repairer is saved at once and delivered in the background.
 
 ## Done when
 
-- [ ] Sending returns at once with `SENDING`, and later reads show `SENT` and a simulated reply
-- [ ] A test shows the same `requestId` twice saves one message
-- [ ] A test shows a message is `FAILED` after 3 attempts
-- [ ] A test shows a message saved before a restart is still delivered
-- [ ] The message and its history line are saved together or not at all
-- [ ] Reviewer agent has no open blocking findings
+- [x] Sending returns at once with `SENDING`, and later reads show `SENT` and a simulated reply
+- [x] A test shows the same `requestId` twice saves one message
+- [x] A test shows a message is `FAILED` after 3 attempts
+- [x] A test shows a message saved before a restart is still delivered
+- [x] The message and its history line are saved together or not at all
+- [x] Reviewer agent has no open blocking findings

@@ -213,15 +213,16 @@ sequenceDiagram
   F->>B: POST message
   B->>B: Save message and history line together
   B-->>F: 201, Sending
-  J->>R: Deliver
-  J->>B: Mark Sent
-  R-->>B: Reply, a few seconds later
+  J->>R: Deliver, within about 5 seconds
+  R-->>J: Simulated reply, at once
+  J->>B: Mark Sent and save the reply together
   F->>B: GET messages, every 10 seconds
   B-->>F: Thread with the reply
 ```
 
 **ASSUMPTIONS, easy to change:** the job runs every 5 seconds. The simulated repairer replies
-automatically after delivery, and the reply is clearly marked as simulated.
+at the moment of delivery, and the reply is clearly marked as simulated. A real repairer would reply
+much later, through a separate request.
 
 ## 9. Failures
 

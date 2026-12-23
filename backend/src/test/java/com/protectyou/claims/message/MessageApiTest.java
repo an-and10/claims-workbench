@@ -123,6 +123,15 @@ class MessageApiTest {
     }
 
     @Test
+    void threadShowsOnlyThisClaimsMessages() throws Exception {
+        long otherClaim = jdbc.queryForObject("SELECT min(id) FROM claim WHERE id <> ?", Long.class, CLAIM);
+        addReply("About the test claim", "2026-12-23T10:00:00Z");
+
+        getThread(CLAIM).andExpect(jsonPath("$.length()").value(1));
+        getThread(otherClaim).andExpect(status().isOk()).andExpect(jsonPath("$.length()").value(0));
+    }
+
+    @Test
     void blankTextIsRefused() throws Exception {
         assertTextRefused(" ", "Write a message.");
     }
@@ -132,6 +141,26 @@ class MessageApiTest {
         assertTextRefused("a".repeat(2001), "Use 2000 characters or fewer.");
 
         send(CLAIM, REPAIRER, "a".repeat(2000)).andExpect(status().isCreated());
+    }
+
+    @Test
+    void requestIdAndRepairerAreRequired() throws Exception {
+        mvc.perform(post("/api/claims/" + CLAIM + "/messages")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("""
+                                { "text": "Hello" }
+                                """))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.fieldErrors.length()").value(2))
+                .andExpect(content().json("""
+                        {
+                          "code": "INVALID_INPUT",
+                          "fieldErrors": [
+                            { "field": "requestId", "message": "Reload the claim and try again." },
+                            { "field": "repairerId", "message": "Choose a repairer." }
+                          ]
+                        }
+                        """));
     }
 
     @Test
@@ -146,12 +175,14 @@ class MessageApiTest {
     }
 
     @Test
-    void sampleRepairersCoverBothTrades() throws Exception {
+    void sampleRepairersCoverBothTradesInNameOrder() throws Exception {
         jdbc.update("DELETE FROM repairer WHERE id = ?", REPAIRER);
 
         mvc.perform(get("/api/repairers"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$[0].id").isNumber())
+                .andExpect(jsonPath("$[0].name").value("Always Fails Garage"))
+                .andExpect(jsonPath("$[1].name").value("Example Body Shop"))
                 .andExpect(jsonPath("$.length()").value(5))
                 .andExpect(content().json("""
                         [

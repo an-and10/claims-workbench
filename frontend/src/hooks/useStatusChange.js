@@ -1,10 +1,8 @@
 import { useState } from 'react';
 import { postJson } from '../api/api.js';
-import { API_PATHS, DOUBLE_CLICK_TIME } from '../utils/constants.js';
+import { API_PATHS, DOUBLE_CLICK_TIME, NOT_CONFIRMED } from '../utils/constants.js';
 import { STATUSES } from '../utils/labels.js';
-
-// After these, the change may or may not have been saved.
-const NOT_CONFIRMED = ['TIMED_OUT', 'NO_CONNECTION', 'UNREADABLE_REPLY'];
+import { wait } from '../utils/wait.js';
 
 // Sends a status change and remembers how it went, until the next one or clearResult().
 // "reload" loads the claim and its history again. It runs after every answer, good or bad.
@@ -41,10 +39,6 @@ export function useStatusChange(claimId, reload) {
   }
 
   return { sending, result, changeStatus, clearResult };
-}
-
-function wait(milliseconds) {
-  return new Promise((resolve) => setTimeout(resolve, milliseconds));
 }
 
 function describeError(error) {

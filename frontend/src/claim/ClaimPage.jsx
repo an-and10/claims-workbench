@@ -6,6 +6,7 @@ import { formatTime } from '../utils/format.js';
 import { ClaimDetails } from './ClaimDetails.jsx';
 import { ClaimFacts } from './ClaimFacts.jsx';
 import { ClaimHistory } from './ClaimHistory.jsx';
+import { ClaimMessages } from './ClaimMessages.jsx';
 import { LoadError } from './LoadError.jsx';
 import { StatusChange } from './StatusChange.jsx';
 
@@ -77,6 +78,7 @@ function Claim({ id }) {
         </>
       )}
       <ClaimHistory history={history} />
+      <ClaimMessages claimId={id} reloadHistory={history.reload} />
     </>
   );
 }

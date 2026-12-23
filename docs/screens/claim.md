@@ -112,6 +112,8 @@ Thank you. We will look at this claim.
   adjuster leaves the claim.
 - **Simulated replies** are always marked as simulated.
 - **Send** is disabled while a message is being sent. The box empties only after the message is saved.
+- No repairer is chosen at first, so a message never goes to the wrong one by accident. Without a choice,
+  the page says "Choose a repairer."
 - An empty message is not sent. The page says "Write a message." by the box.
 
 | State | What the adjuster sees |
@@ -120,7 +122,7 @@ Thank you. We will look at this claim.
 | No messages | "No messages yet." |
 | Messages fail to load | "We could not load the messages.", the reason and Try again. Messages already shown stay |
 | Repairers fail to load | "We could not load the repairers." and Try again. The thread still shows |
-| Send fails | The API's message. The text stays |
+| Send fails | The API's message. After a server error, it starts with "This was not sent." The text stays |
 | No answer to a send | "We could not confirm this was sent. Send it again: it will not be sent twice." The text stays |
 
 ## States

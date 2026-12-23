@@ -331,6 +331,83 @@ th {
   color: var(--muted);
 }
 
+/* Messages to repairers */
+
+.messages {
+  margin-top: 28px;
+}
+
+.messages form {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: start;
+  gap: 8px;
+  max-width: 720px;
+  margin: 8px 0 16px;
+}
+
+.messages label {
+  padding-top: 7px;
+}
+
+.messages select {
+  justify-self: start;
+  max-width: 100%;
+}
+
+.messages textarea {
+  width: 100%;
+  padding: 8px 12px;
+  border: 1px solid var(--control-line);
+  border-radius: 4px;
+  font: inherit;
+  resize: vertical;
+}
+
+.messages form .error,
+.send {
+  grid-column: 2;
+  margin: 0;
+}
+
+.send {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.messages ol {
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  list-style: none;
+}
+
+.messages li {
+  padding: 9px 16px;
+  overflow-wrap: anywhere;
+}
+
+.messages li + li {
+  border-top: 1px solid var(--line);
+}
+
+.message-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 16px;
+}
+
+.message-facts span,
+.messages p[role='status'] {
+  color: var(--muted);
+}
+
+.message-text {
+  white-space: pre-line;
+}
+
 @media (max-width: 600px) {
   main {
     padding: 16px;
