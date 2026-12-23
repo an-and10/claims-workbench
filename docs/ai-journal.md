@@ -258,3 +258,20 @@ Each entry says who decided. Nothing is added after the fact to look better.
 - **Anand decided:** Confirmed that reason, and added that they will test every frontend task by hand
   themselves.
 - **Result:** Recorded in decision 021. Anand's own test comes after the agents' browser checks.
+
+## 2026-12-24: Task 005, claim screen
+
+- **Asked:** The developer and reviewer agents were asked to build and check task 005.
+- **AI produced:** The claim screen, with the claim and its history loading separately.
+- **What the AI got wrong:** Nothing blocking. The reviewer found that a failed refresh of the claim also
+  made fresh history look out of date, and that the page had no main heading until the claim loaded.
+- **Result:** Both are fixed and were checked in Chrome. The reviewer also suggested showing the claim
+  number in the browser tab. It is not in the design, so it was left out. Waiting for Anand's manual
+  test and review.
+
+## 2026-12-24: Task 005 approved after Anand's manual test
+
+- **Asked:** Anand was asked to test the claim screen by hand and review it.
+- **Anand decided:** Approved. All their manual test cases passed, and they went through every file
+  changed for the task, and saw the claim detail and history endpoints behind the screen.
+- **Result:** Task 005 is done. Task 006, the status change API, is next, with all three agents.

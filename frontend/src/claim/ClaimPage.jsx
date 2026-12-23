@@ -34,17 +34,21 @@ function Claim({ id }) {
 
   if (claim.error?.code === 'NOT_FOUND') {
     return (
-      <p className="error" role="alert">
-        {claim.error.message}
-      </p>
+      <>
+        <h1>Claim</h1>
+        <p className="error" role="alert">
+          {claim.error.message}
+        </p>
+      </>
     );
   }
 
   return (
     <>
-      {claim.error && <LoadError title="We could not load this claim." result={claim} />}
+      {claim.error && <LoadError title="We could not load this claim." name="claim" result={claim} />}
 
       <div className="summary">
+        <h1>{claim.data ? `${claim.data.claimNumber} ${claim.data.claimant.name}` : 'Claim'}</h1>
         <p role="status">
           {claim.loading && <span>{claim.data ? 'Updating...' : 'Loading claim...'}</span>}
         </p>

@@ -6,10 +6,6 @@ export function ClaimDetails({ claim, now }) {
 
   return (
     <>
-      <h1>
-        {claim.claimNumber} {claimant.name}
-      </h1>
-
       <ul className="claim-facts">
         <li>
           <strong>{STATUSES[claim.status]}</strong>

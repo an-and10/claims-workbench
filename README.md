@@ -3,8 +3,9 @@
 A claims workbench for insurance adjusters, built with a Spring Boot backend and a
 React frontend.
 
-**Status:** in progress. The caseload screen works, with filters, sorting and paging. The claim
-screen and the other features are still to come.
+**Status:** in progress. The caseload screen works, with filters, sorting and paging, and each
+claim opens with its details and history. Status changes, liability, documents and messages are still
+to come.
 
 | Folder | Contents |
 |---|---|

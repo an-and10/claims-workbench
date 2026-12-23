@@ -159,6 +159,14 @@ button:disabled {
   margin-bottom: 8px;
 }
 
+.summary h1 {
+  margin: 0;
+}
+
+.summary p[role='status'] {
+  margin-right: auto;
+}
+
 .summary span {
   margin-left: 12px;
   color: var(--muted);
