@@ -17,7 +17,8 @@ project the repairer is simulated.
 
 ## Decision
 
-Option A. Anand gave no reason. The AI recommended it for the advantages above.
+Option A. Anand accepted the AI's recommendation: a slow repairer never blocks the adjuster, and
+messages survive a restart.
 
 ## Consequences
 

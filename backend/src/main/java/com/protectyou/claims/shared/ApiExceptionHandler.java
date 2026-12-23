@@ -56,6 +56,12 @@ class ApiExceptionHandler extends ResponseEntityExceptionHandler {
         return ResponseEntity.status(status).headers(headers).contentType(MediaType.APPLICATION_JSON).body(body);
     }
 
+    @ExceptionHandler
+    ResponseEntity<Object> handleNotFound(NotFoundException exception) {
+        return ResponseEntity.status(HttpStatus.NOT_FOUND).contentType(MediaType.APPLICATION_JSON).body(
+                new ApiError(Code.NOT_FOUND, exception.getMessage(), List.of()));
+    }
+
     /** The address is badly encoded, such as "search=100%". Not logged: it may contain a claimant's name. */
     @ExceptionHandler
     ResponseEntity<Object> handleUnreadableAddress(InvalidParameterException exception) {

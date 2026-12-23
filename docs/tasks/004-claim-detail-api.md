@@ -2,7 +2,7 @@
 
 - **Side:** backend
 - **Depends on:** 002
-- **Status:** To do
+- **Status:** Done, approved by Anand on 2026-12-24
 
 ## Goal
 
@@ -25,7 +25,7 @@ One claim and its history can be read, including the moves allowed next.
 
 ## Done when
 
-- [ ] The real replies match the contract for a motor and a property claim
-- [ ] A unit test covers the allowed moves from all six statuses
-- [ ] An unknown claim returns 404 in the shared error format
-- [ ] Reviewer agent has no open blocking findings
+- [x] The real replies match the contract for a motor and a property claim
+- [x] A unit test covers the allowed moves from all six statuses
+- [x] An unknown claim returns 404 in the shared error format
+- [x] Reviewer agent has no open blocking findings

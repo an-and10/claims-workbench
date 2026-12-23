@@ -6,7 +6,7 @@
 
 ## Goal
 
-The outstanding liability for the caseload can be read for each currency.
+The outstanding liability for the caseload can be read as one total in INR.
 
 ## In scope
 
@@ -15,7 +15,7 @@ The outstanding liability for the caseload can be read for each currency.
 
 ## Out of scope
 
-- Converting between currencies
+- Any currency other than INR
 - Editing the estimate
 
 ## Read first
@@ -27,6 +27,6 @@ The outstanding liability for the caseload can be read for each currency.
 ## Done when
 
 - [ ] The real reply matches the contract
-- [ ] Tests show rejected and closed claims count as zero, and currencies are never added together
+- [ ] Tests show rejected and closed claims count as zero, and the total is in INR
 - [ ] A test shows a claim paid above its estimate counts as zero
 - [ ] Reviewer agent has no open blocking findings

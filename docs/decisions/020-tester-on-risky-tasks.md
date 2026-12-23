@@ -16,8 +16,8 @@ for 13 tasks, plus Anand's reviews, within a 5-hour cap.
 
 ## Decision
 
-Option B: all three on 001, 002, 006, 007, 010 and 012. Anand gave no reason. The AI
-recommended it because of the time cap.
+Option B: all three on 001, 002, 006, 007, 010 and 012. Anand accepted the
+AI's recommendation: it saves time under the time cap.
 
 ## Consequences
 

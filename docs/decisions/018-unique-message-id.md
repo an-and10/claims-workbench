@@ -15,7 +15,8 @@ If a reply is lost, the adjuster may press Send again.
 
 ## Decision
 
-Option A. Anand gave no reason. The AI recommended it, with the button also disabled while sending.
+Option A. Anand accepted the AI's recommendation: it covers a retry after a lost reply. The button
+is also disabled while sending.
 
 ## Consequences
 

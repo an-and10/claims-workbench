@@ -8,12 +8,14 @@ import jakarta.persistence.Id;
 import jakarta.persistence.ManyToOne;
 import java.math.BigDecimal;
 import java.time.Instant;
+import java.time.LocalDate;
 
 @Entity
 class Claim {
 
     @Id
     private Long id;
+    private long version;
     private String claimNumber;
     @Enumerated(EnumType.STRING)
     private ClaimType type;
@@ -22,15 +24,23 @@ class Claim {
     private ClaimStatus status;
     private Instant statusSince;
     private Instant receivedAt;
+    private LocalDate incidentDate;
+    private String incidentDescription;
     private String currency;
     private BigDecimal estimatedCost;
     private BigDecimal paid;
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    private Policy policy;
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     private Claimant claimant;
     private Long adjusterId;
 
     Long getId() {
         return id;
+    }
+
+    long getVersion() {
+        return version;
     }
 
     String getClaimNumber() {
@@ -53,6 +63,14 @@ class Claim {
         return statusSince;
     }
 
+    LocalDate getIncidentDate() {
+        return incidentDate;
+    }
+
+    String getIncidentDescription() {
+        return incidentDescription;
+    }
+
     String getCurrency() {
         return currency;
     }
@@ -63,6 +81,10 @@ class Claim {
 
     BigDecimal getPaid() {
         return paid;
+    }
+
+    Policy getPolicy() {
+        return policy;
     }
 
     Claimant getClaimant() {

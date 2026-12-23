@@ -155,6 +155,19 @@ class ClaimTablesTest {
     }
 
     @Test
+    void savesAClaimWithoutACurrencyAsInr() {
+        long claimId = addClaim("TEST-1", "MOTOR");
+
+        assertThat(jdbc.queryForObject("SELECT currency FROM claim WHERE id = ?", String.class, claimId))
+                .isEqualTo("INR");
+    }
+
+    @Test
+    void refusesAnotherCurrency() {
+        assertRefused("UPDATE claim SET currency = 'USD'", "claim_currency_inr");
+    }
+
+    @Test
     void refusesAnUnknownStatus() {
         assertRefused("UPDATE claim SET status = 'OPEN'", "claim_status_known");
     }
@@ -179,8 +192,8 @@ class ClaimTablesTest {
     private long addClaim(String claimNumber, String type) {
         return jdbc.queryForObject("""
                 INSERT INTO claim (claim_number, type, market, status, status_since, received_at, incident_date,
-                                   incident_description, currency, estimated_cost, policy_id, claimant_id, adjuster_id)
-                SELECT ?, ?, 'MARKET_1', 'NEW', now(), now(), current_date, 'Test incident', 'EUR', 100.00,
+                                   incident_description, estimated_cost, policy_id, claimant_id, adjuster_id)
+                SELECT ?, ?, 'MARKET_1', 'NEW', now(), now(), current_date, 'Test incident', 100.00,
                        (SELECT min(id) FROM policy), (SELECT min(id) FROM claimant), (SELECT min(id) FROM adjuster)
                 RETURNING id
                 """, Long.class, claimNumber, type);

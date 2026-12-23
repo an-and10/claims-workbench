@@ -17,7 +17,7 @@ cannot cover both.
 
 ## Decision
 
-Option A. Anand gave no reason. The AI recommended it because the worst case only wastes space.
+Option A. Anand accepted the AI's recommendation: the worst case only wastes space.
 
 ## Consequences
 

@@ -1,0 +1,62 @@
+import { Link, useLocation, useParams } from 'react-router';
+import { useLoad } from '../hooks/useLoad.js';
+import { API_PATHS } from '../utils/constants.js';
+import { formatTime } from '../utils/format.js';
+import { ClaimDetails } from './ClaimDetails.jsx';
+import { ClaimHistory } from './ClaimHistory.jsx';
+import { LoadError } from './LoadError.jsx';
+
+export function ClaimPage() {
+  const { id } = useParams();
+  // The caseload sends its filters and page with the link. A direct link has none.
+  const caseloadFilters = useLocation().state?.caseloadFilters || '';
+
+  return (
+    <>
+      <Link className="back" to={`/${caseloadFilters}`}>
+        Back to caseload
+      </Link>
+      {/* The key starts again for each claim, so the previous claim is never shown. */}
+      <Claim key={id} id={id} />
+    </>
+  );
+}
+
+function Claim({ id }) {
+  // Loaded separately, so one can fail without hiding the other.
+  const claim = useLoad(API_PATHS.CLAIM(id));
+  const history = useLoad(API_PATHS.CLAIM_HISTORY(id));
+
+  function refresh() {
+    claim.reload();
+    history.reload();
+  }
+
+  if (claim.error?.code === 'NOT_FOUND') {
+    return (
+      <p className="error" role="alert">
+        {claim.error.message}
+      </p>
+    );
+  }
+
+  return (
+    <>
+      {claim.error && <LoadError title="We could not load this claim." result={claim} />}
+
+      <div className="summary">
+        <p role="status">
+          {claim.loading && <span>{claim.data ? 'Updating...' : 'Loading claim...'}</span>}
+        </p>
+        {claim.data && (
+          <p>
+            Updated {formatTime(claim.updatedAt)} <button onClick={refresh}>Refresh</button>
+          </p>
+        )}
+      </div>
+
+      {claim.data && <ClaimDetails claim={claim.data} now={claim.updatedAt} />}
+      <ClaimHistory history={history} />
+    </>
+  );
+}

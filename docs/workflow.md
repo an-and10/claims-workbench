@@ -21,6 +21,9 @@ The tester agent runs only on the riskiest tasks: 001, 002, 006, 007, 010 and 01
 ([decision 020](decisions/020-tester-on-risky-tasks.md)). On other tasks the developer's work goes
 straight to the reviewer.
 
+There are no automated frontend tests. Agents check each screen in the browser, then Anand tests it by
+hand before approving it ([decision 021](decisions/021-no-automated-frontend-tests.md)).
+
 ## Agents and skills
 
 - An **agent** is who does the work. It has one role and only the tools it needs.

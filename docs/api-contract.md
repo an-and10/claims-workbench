@@ -9,8 +9,8 @@ The only agreement between frontend and backend. Change it here first, then in c
 
 - Base path `/api`. JSON, except file upload and download.
 - Times are UTC in ISO 8601, for example `2026-12-24T09:30:00Z`. Dates are `YYYY-MM-DD`.
-- Money always carries its currency: `{ "amount": "1250.00", "currency": "EUR" }`. The amount
-  is a string, so no precision is lost.
+- Default currency: INR. All money is INR: `{ "amount": "1250.00", "currency": "INR" }`. The
+  amount is a string, so no precision is lost.
 - Statuses: `NEW`, `IN_REVIEW`, `WAITING`, `APPROVED`, `REJECTED`, `CLOSED`.
 - Claim types: `MOTOR`, `PROPERTY`.
 
@@ -80,7 +80,7 @@ Paging: `page` from 0, `size` default 20, maximum 100.
     "statusSince": "2026-12-10T08:00:00Z",
     "dueAt": "2026-12-17T08:00:00Z",
     "overdue": true,
-    "outstanding": { "amount": "1250.00", "currency": "EUR" }
+    "outstanding": { "amount": "1250.00", "currency": "INR" }
   }],
   "page": 0, "size": 20, "totalItems": 57
 }
@@ -101,9 +101,9 @@ Paging: `page` from 0, `size` default 20, maximum 100.
   "statusSince": "2026-12-20T08:00:00Z",
   "dueAt": "2026-12-25T08:00:00Z",
   "overdue": false,
-  "estimatedCost": { "amount": "2000.00", "currency": "EUR" },
-  "paid": { "amount": "750.00", "currency": "EUR" },
-  "outstanding": { "amount": "1250.00", "currency": "EUR" },
+  "estimatedCost": { "amount": "2000.00", "currency": "INR" },
+  "paid": { "amount": "750.00", "currency": "INR" },
+  "outstanding": { "amount": "1250.00", "currency": "INR" },
   "incidentDate": "2026-12-10",
   "incidentDescription": "Rear bumper damaged while parked.",
   "claimant": { "name": "Sample Claimant", "email": "claimant@example.com", "phone": "000" },
@@ -197,10 +197,10 @@ Upload errors: `INVALID_INPUT`, `NOT_FOUND`, `FILE_TOO_LARGE`, `FILE_TYPE_NOT_AL
 
 ### GET /liability-summary
 
-One line for each currency. `approvedPart` is included in `outstanding`, not added to it.
+One total in INR. `approvedPart` is included in `outstanding`, not added to it.
 
 ```json
-[{ "currency": "EUR", "outstanding": "48200.00", "approvedPart": "12500.00", "openClaims": 23 }]
+{ "currency": "INR", "outstanding": "48200.00", "approvedPart": "12500.00", "openClaims": 23 }
 ```
 
 ## Still open

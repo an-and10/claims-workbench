@@ -18,7 +18,7 @@ several of them.
 
 ## Decision
 
-Option A. Anand gave no reason. The AI recommended it because of the four separate loads.
+Option A. Anand accepted the AI's recommendation: it suits the four separate loads.
 
 ## Consequences
 

@@ -16,8 +16,8 @@ Delivery results and repairer replies arrive after the adjuster has sent a messa
 
 ## Decision
 
-Option A. Anand gave no reason. The AI recommended it because repairers take hours to reply, so
-10 seconds does not matter.
+Option A. Anand accepted the AI's recommendation: repairers take hours to reply, so 10 seconds
+does not matter.
 
 ## Consequences
 

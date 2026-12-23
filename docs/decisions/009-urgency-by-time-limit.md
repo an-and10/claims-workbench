@@ -15,8 +15,7 @@ The caseload must show an adjuster what needs them first.
 
 ## Decision
 
-Option A. Anand gave no reason. The AI recommended it because adjusters can see why a claim
-is at the top.
+Option A. Anand accepted the AI's recommendation: adjusters can see why a claim is at the top.
 
 ## Consequences
 

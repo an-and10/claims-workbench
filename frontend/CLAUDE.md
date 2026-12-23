@@ -17,6 +17,8 @@ there, ask Anand.
   in the browser against the running backend, and record what was checked in the task file.
 - Keep code simple enough for any developer to follow: short methods, plain names, and no clever
   shortcuts. If a simpler version does the job, use it.
+- Keep `src/` tidy: hooks in `hooks/`, shared helpers, labels and constants in `utils/`, API calls in
+  `api/`, and each screen in its own folder. API paths come from `utils/constants.js`.
 - Ask before adding a dependency to `package.json`.
 
 ## Commands (once there is code)

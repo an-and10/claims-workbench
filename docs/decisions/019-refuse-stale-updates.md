@@ -14,7 +14,8 @@ Two people may have the same claim open.
 
 ## Decision
 
-Option A. Anand gave no reason. The AI recommended it for the reason above.
+Option A. Anand accepted the AI's recommendation: the last save must not silently undo a
+colleague's decision.
 
 ## Consequences
 

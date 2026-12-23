@@ -37,7 +37,8 @@ Each entry says who decided. Nothing is added after the fact to look better.
 - **Asked:** AI was asked to plan the architecture, starting with scope.
 - **AI suggested:** All five features with caseload and status built deeper, over building
   only three features very well.
-- **Anand decided:** Accepted: all five, with caseload and status deeper. No reason given.
+- **Anand decided:** Accepted: all five, with caseload and status deeper. Their reason: given the
+  time constraint, status and caseload have the most visibility in solving this complex problem.
 - **Result:** Recorded in `docs/decisions/001-scope.md`. The AI also proposed a list of what
   to leave out, which Anand has not commented on.
 
@@ -46,7 +47,8 @@ Each entry says who decided. Nothing is added after the fact to look better.
 - **Asked:** AI was asked how to model motor and property claims, and the claim lifecycle.
 - **AI suggested:** One claim with a details part for each type, over two separate claim
   types. Six statuses with waiting and reopening, over four in one direction.
-- **Anand decided:** Accepted both. No reason given.
+  Reasons: adjusters work from one list, and Waiting shows which claims are stuck.
+- **Anand decided:** Accepted both.
 - **Result:** Recorded in `docs/decisions/002-one-claim-with-type-details.md` and
   `docs/decisions/003-claim-lifecycle.md`.
 
@@ -54,7 +56,8 @@ Each entry says who decided. Nothing is added after the fact to look better.
 
 - **Asked:** AI was asked whether the backend should be one service or more than one.
 - **AI suggested:** One service divided by business area, over three separate services.
-- **Anand decided:** Accepted. No reason given.
+  Reason: network calls between services are not worth their cost for one team and one database.
+- **Anand decided:** Accepted.
 - **Result:** Recorded in `docs/decisions/004-one-service-by-business-area.md`.
 
 ## 2026-12-24: API contract
@@ -62,7 +65,8 @@ Each entry says who decided. Nothing is added after the fact to look better.
 - **Asked:** AI was asked how status changes are sent and how the claim screen loads.
 - **AI suggested:** A dedicated status change request, over a general edit. Separate requests
   for each part of the claim screen, over one large request.
-- **Anand decided:** Accepted both. No reason given.
+  Reasons: status is the only field adjusters change, and one slow part should not delay the screen.
+- **Anand decided:** Accepted both.
 - **Result:** Recorded in decisions 005 and 006. The AI drafted the rest of
   `docs/api-contract.md`, including field names, error codes and upload limits, which Anand
   has not reviewed yet.
@@ -82,8 +86,8 @@ Each entry says who decided. Nothing is added after the fact to look better.
 - **Asked:** AI was asked how to rank urgent claims, hold server data, and which language to use.
 - **AI suggested:** A time limit for each status, TanStack Query, and TypeScript.
 - **Anand decided:** Accepted the time limit and TanStack Query. Overrode TypeScript and chose
-  JavaScript. No reasons given. Approved the proposed libraries, but questioned why Flyway
-  is needed.
+  JavaScript, to save time (reason given later, see the entry on task 004). Approved the proposed
+  libraries, but questioned why Flyway is needed.
 - **Result:** Recorded in decisions 009, 010 and 011. The day limits are the AI's assumptions.
 
 ## 2026-12-24: Liability, Flyway, and a change of mind on TanStack Query
@@ -91,7 +95,7 @@ Each entry says who decided. Nothing is added after the fact to look better.
 - **Asked:** AI was asked why Flyway is needed, and which claims count towards liability.
 - **AI suggested:** Keep Flyway, though it is not strictly needed. Count every open claim. Keep
   the estimate read only.
-- **Anand decided:** Accepted all three, with no reasons given. Reversed their earlier choice of
+- **Anand decided:** Accepted all three. Reversed their earlier choice of
   TanStack Query, which the AI had recommended, because we don't need it. We use our own code
   with `fetch` and React state.
 - **Result:** Decision 010 is replaced by 012. Liability is recorded in 013 and 014. Our own code
@@ -102,7 +106,8 @@ Each entry says who decided. Nothing is added after the fact to look better.
 - **Asked:** AI was asked what should be synchronous and what should be asynchronous.
 - **AI suggested:** Save messages first and deliver them in the background, over delivering
   during the request. Check for replies every 10 seconds, over the server pushing updates.
-- **Anand decided:** Accepted both. No reason given.
+  Reasons: a slow repairer never blocks the adjuster, and replies take hours, so 10 seconds is fine.
+- **Anand decided:** Accepted both.
 - **Result:** Recorded in decisions 015 and 016.
 
 ## 2026-12-24: Failures
@@ -110,7 +115,8 @@ Each entry says who decided. Nothing is added after the fact to look better.
 - **Asked:** AI was asked how to handle partial writes, stale data and slow responses.
 - **AI suggested:** Save the file before its record, give each message a unique ID, and refuse
   out-of-date status changes. It also proposed time limits and three delivery attempts.
-- **Anand decided:** Accepted all, including the assumptions. No reason given.
+  Reasons: a failure should only waste space, never send a message twice or undo a colleague's work.
+- **Anand decided:** Accepted all, including the assumptions.
 - **Result:** Recorded in decisions 017, 018 and 019. All nine architecture topics now have a decision.
 
 ## 2026-12-24: Architecture approved, work split into tasks
@@ -126,7 +132,8 @@ Each entry says who decided. Nothing is added after the fact to look better.
 - **Asked:** AI asked how many agents to use on each task, and which frontend test libraries.
 - **AI suggested:** The tester agent on six risky tasks only, and Vitest with React Testing Library.
 - **Anand decided:** Accepted the tester on risky tasks only. Overrode the test libraries: no
-  automated frontend tests. No reasons given. Approved the Coding stage.
+  automated frontend tests (reason given later, see the last entry on frontend testing). Approved the
+  Coding stage.
 - **Result:** Recorded in decisions 020 and 021. Frontend agents and skills now check by hand.
 
 ## 2026-12-24: Task 001, claim tables and sample data
@@ -182,8 +189,72 @@ Each entry says who decided. Nothing is added after the fact to look better.
 - **Asked:** AI asked whether to simplify `CaseloadQuery.java`, where the market list comes from, and
   when search runs.
 - **AI suggested:** Simplify now, keep the market list in one frontend file, and search on Enter.
-- **Anand decided:** Accepted all three, and approved the caseload screen design. No reasons given,
-  beyond their earlier feedback that the query was too complicated.
+- **Anand decided:** Accepted all three, and approved the caseload screen design. This
+  followed their earlier feedback that the query was too complicated.
 - **Result:** The filters and sorting are now two readable queries in `ClaimRepository.java`, in place of
   builder code. The AI's first two versions of the urgency sort failed the existing tests, and the
   third passes all 54. React code starts with task 003.
+
+## 2026-12-24: Task 003, caseload screen
+
+- **Asked:** The developer and reviewer agents were asked to build and check task 003.
+- **AI produced:** The caseload screen with filters, search, sorting, paging, and loading and error
+  messages, plus the shared code for calling the API.
+- **What the AI got wrong:** The reviewer found that searching again for the same text after a failure
+  did nothing. It also found that when a page change fails, the old rows sat under the new page number
+  without a warning about it.
+- **Result:** Both are fixed and were checked in Chrome. There were no blocking findings. Waiting for
+  Anand's review.
+
+## 2026-12-24: Task 003 approved, after Anand's code review improved it
+
+- **Asked:** Anand was asked to review the caseload screen.
+- **What the AI got wrong:** It left the hook, helpers and API code loose in the root of `src/`, wrote
+  the API path inside the screen, and treated a timeout, a lost connection and an unreadable reply as
+  the same error.
+- **Anand directed:** Put hooks in their own folder and helpers such as labels and formatting in a
+  utilities folder. Handle more error cases and replies better in `api.js`. Take the common API path
+  from a constants file.
+- **Result:** `src/` now has `hooks/`, `utils/` and `api/`, and paths come from `utils/constants.js`. The
+  adjuster now sees why loading failed. The folder rule is in `frontend/CLAUDE.md`, so later tasks
+  follow it. Anand reviewed the change and approved the task.
+
+## 2026-12-24: Task 004, claim detail and history API
+
+- **Asked:** The developer and reviewer agents were asked to build and check task 004.
+- **AI produced:** One request for a claim and one for its history, plus the single table of allowed
+  status moves.
+- **What the AI got wrong:** Nothing blocking. The reviewer found a database lookup that could never
+  find anything, and a history ordering rule that no test covered.
+- **Result:** Both are fixed, and all 67 tests pass. Any claim can be opened by its ID, whoever handles
+  it. The AI chose that, and Anand has not confirmed it. Waiting for Anand's review.
+
+## 2026-12-24: Claim screen choices, and who can open a claim
+
+- **Asked:** AI asked whether the claim screen should use one page or tabs, where the reason form goes,
+  and whether adjusters can open claims outside their caseload.
+- **AI suggested:** One page, the form on the page, and any claim open to anyone while there is no login.
+- **Anand decided:** Accepted all three, with their own reasons. Extra tabs with only a few records add
+  design overhead. Popups are for warnings, alerts and information, while a form on the page adds value
+  to the user journey. Showing all claims to all users is fine for now, with no login needed.
+- **Result:** Recorded in `docs/screens/claim.md` and decision 022. The README lists the missing login
+  as a known gap.
+
+## 2026-12-24: Task 004 approved, and why JavaScript
+
+- **Asked:** Anand was asked to review the claim detail and history API, and to give their reason for
+  choosing JavaScript over the AI's suggestion of TypeScript.
+- **Anand decided:** Approved task 004: it covers all the scenarios for claims. On JavaScript, their
+  reason is that TypeScript adds safety, but JavaScript avoids extra time and code for types and
+  casting, which suits the time limit.
+- **Result:** Task 004 is done. The reason is recorded in decision 011.
+
+## 2026-12-24: Why there are no automated frontend tests
+
+- **Asked:** AI asked why Anand chose no automated frontend tests, and drafted a reason for them to
+  confirm or change.
+- **AI suggested:** With a 5-hour cap, testing time goes into the backend, where the business rules are,
+  and the screens are checked by hand.
+- **Anand decided:** Confirmed that reason, and added that they will test every frontend task by hand
+  themselves.
+- **Result:** Recorded in decision 021. Anand's own test comes after the agents' browser checks.

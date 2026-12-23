@@ -13,7 +13,7 @@ Review backend task: $ARGUMENTS. Do not edit files.
    - business rules are outside controllers
    - a failure halfway cannot leave half-saved data
    - an out-of-date update is refused, not silently overwritten
-   - money keeps its currency
+   - money is `BigDecimal`, all money is INR
    - uploads are checked for size, type and file name
    - no secrets, and no personal data in logs
    - tests would fail if the behaviour broke

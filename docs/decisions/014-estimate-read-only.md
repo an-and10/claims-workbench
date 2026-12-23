@@ -15,7 +15,7 @@ Outstanding liability depends on each claim's estimated cost.
 
 ## Decision
 
-Option A. Anand gave no reason. The AI recommended it because of the time limit.
+Option A. Anand accepted the AI's recommendation: it saves time under the time limit.
 
 ## Consequences
 

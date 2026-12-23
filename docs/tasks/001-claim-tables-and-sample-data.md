@@ -13,7 +13,7 @@ The backend starts against an empty PostgreSQL database and fills it with claims
 - Add Spring Data JPA, the PostgreSQL driver and Flyway to `pom.xml`
 - Database address, user and password from environment variables, with a `.env.example`
 - Tables for claim, motor and property details, policy, claimant, adjuster and claim event
-- Database rules: unique claim number, one currency per claim, a details part that matches the claim type
+- Database rules: unique claim number, all money in INR, a details part that matches the claim type
 - About 30 made-up claims for one sample adjuster, across all six placeholder markets, both types and all statuses
 - Sample dates set relative to the day the data is created, so not every claim is overdue in a demo
 

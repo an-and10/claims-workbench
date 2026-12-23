@@ -15,8 +15,8 @@ The claim screen shows the claim, its history, documents and messages.
 
 ## Decision
 
-Option A. Anand gave no reason. The AI recommended it for the reason above, and because
-option B would make `claim` depend on `document` and `message`, against decision 004.
+Option A. Anand accepted the AI's recommendation: one slow part should not delay the whole screen,
+and option B would make `claim` depend on `document` and `message`, against decision 004.
 
 ## Consequences
 
