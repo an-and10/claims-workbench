@@ -1,0 +1,17 @@
+# Java
+backend/target/
+*.class
+# Node
+node_modules/
+frontend/dist/
+# Local settings and secrets
+.env
+.env.*
+!.env.example
+.claude/settings.local.json
+# Editors and OS
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db

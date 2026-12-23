@@ -1,0 +1,20 @@
+# Backend
+
+Java 21 and Spring Boot, built with Maven. The approval gate in `../CLAUDE.md` applies.
+
+The package structure, database and service boundaries are not decided yet. They will be
+in `../docs/architecture.md`. Do not assume them.
+
+## Rules for all backend work
+
+- Follow `../docs/api-contract.md` exactly. Never return a database entity from an endpoint.
+- Keep business rules out of controllers.
+- Use `BigDecimal` with a currency for money. Never add amounts in different currencies.
+- Return errors in one consistent format, with a message an adjuster can understand.
+- Check input at the API edge. Never log personal data about a claimant.
+- Ask before adding a dependency to `pom.xml`.
+
+## Commands (once there is code)
+
+- Run: `mvn spring-boot:run`
+- Test: `mvn test`

@@ -1,0 +1,114 @@
+# AI Working Journal
+
+A running log of real decisions and exchanges. Add entries with `/log-journal`.
+Each entry says who decided. Nothing is added after the fact to look better.
+
+## 2026-12-24: Backend language
+
+- **Asked:** AI asked Anand to choose between Spring Boot and .NET.
+- **AI suggested:** Spring Boot, because it could be built and tested straight away.
+- **Anand decided:** Spring Boot.
+
+## 2026-12-24: AI moved too fast, Anand stopped it
+
+- **What happened:** After Anand said "let's build this", the AI started preparing the
+  backend build before any project setup or architecture plan existed.
+- **Anand overrode:** No Java or React files before approval. Set up the project first,
+  plan the architecture next, and code only after approval.
+- **Result:** The rule is written into `CLAUDE.md` and `docs/approvals.md`, which every
+  agent must follow.
+
+## 2026-12-24: Agents and skills for both sides
+
+- **Anand directed:** Java 21 and React 19. Backend and frontend each get their own
+  agents and skills with specific instructions, to show a complex problem being
+  solved as simple tasks.
+- **AI chose, open to change:** One Git repository with two self-contained folders,
+  because the brief asks for "a Git repository". Four agents for each side.
+
+## 2026-12-24: Git belongs to Anand
+
+- **What happened:** The AI made three local commits while setting up the project.
+- **Anand overrode:** The AI must not commit anything. Anand does all Git work.
+- **Result:** The commits were removed, the files kept, and the rule added to `CLAUDE.md`.
+
+## 2026-12-24: Scope of the workbench
+
+- **Asked:** AI was asked to plan the architecture, starting with scope.
+- **AI suggested:** All five features with caseload and status built deeper, over building
+  only three features very well.
+- **Anand decided:** Accepted: all five, with caseload and status deeper. No reason given.
+- **Result:** Recorded in `docs/decisions/001-scope.md`. The AI also proposed a list of what
+  to leave out, which Anand has not commented on.
+
+## 2026-12-24: Entities and claim lifecycle
+
+- **Asked:** AI was asked how to model motor and property claims, and the claim lifecycle.
+- **AI suggested:** One claim with a details part for each type, over two separate claim
+  types. Six statuses with waiting and reopening, over four in one direction.
+- **Anand decided:** Accepted both. No reason given.
+- **Result:** Recorded in `docs/decisions/002-one-claim-with-type-details.md` and
+  `docs/decisions/003-claim-lifecycle.md`.
+
+## 2026-12-24: Service boundaries
+
+- **Asked:** AI was asked whether the backend should be one service or more than one.
+- **AI suggested:** One service divided by business area, over three separate services.
+- **Anand decided:** Accepted. No reason given.
+- **Result:** Recorded in `docs/decisions/004-one-service-by-business-area.md`.
+
+## 2026-12-24: API contract
+
+- **Asked:** AI was asked how status changes are sent and how the claim screen loads.
+- **AI suggested:** A dedicated status change request, over a general edit. Separate requests
+  for each part of the claim screen, over one large request.
+- **Anand decided:** Accepted both. No reason given.
+- **Result:** Recorded in decisions 005 and 006. The AI drafted the rest of
+  `docs/api-contract.md`, including field names, error codes and upload limits, which Anand
+  has not reviewed yet.
+
+## 2026-12-24: Anand chose PostgreSQL and disk storage over the AI's advice
+
+- **Asked:** AI was asked to recommend a database and a place for uploaded files.
+- **AI suggested:** H2, so reviewers need no setup, and files stored in the database, so a
+  file and its record always save together.
+- **Anand overrode:** PostgreSQL, because it is already installed locally. Files on disk with
+  the path in the table for quick access, and S3 highlighted for production.
+- **Result:** Recorded in decisions 007 and 008. The README must now explain PostgreSQL setup,
+  and the failure design must cover a file saved without its record.
+
+## 2026-12-24: Screens, frontend data and language
+
+- **Asked:** AI was asked how to rank urgent claims, hold server data, and which language to use.
+- **AI suggested:** A time limit for each status, TanStack Query, and TypeScript.
+- **Anand decided:** Accepted the time limit and TanStack Query. Overrode TypeScript and chose
+  JavaScript. No reasons given. Approved the proposed libraries, but questioned why Flyway
+  is needed.
+- **Result:** Recorded in decisions 009, 010 and 011. The day limits are the AI's assumptions.
+
+## 2026-12-24: Liability, Flyway, and a change of mind on TanStack Query
+
+- **Asked:** AI was asked why Flyway is needed, and which claims count towards liability.
+- **AI suggested:** Keep Flyway, though it is not strictly needed. Count every open claim. Keep
+  the estimate read only.
+- **Anand decided:** Accepted all three, with no reasons given. Reversed their earlier choice of
+  TanStack Query, which the AI had recommended, because we don't need it. We use our own code
+  with `fetch` and React state.
+- **Result:** Decision 010 is replaced by 012. Liability is recorded in 013 and 014. Our own code
+  must now handle late replies and reloading.
+
+## 2026-12-24: Synchronous and asynchronous work
+
+- **Asked:** AI was asked what should be synchronous and what should be asynchronous.
+- **AI suggested:** Save messages first and deliver them in the background, over delivering
+  during the request. Check for replies every 10 seconds, over the server pushing updates.
+- **Anand decided:** Accepted both. No reason given.
+- **Result:** Recorded in decisions 015 and 016.
+
+## 2026-12-24: Failures
+
+- **Asked:** AI was asked how to handle partial writes, stale data and slow responses.
+- **AI suggested:** Save the file before its record, give each message a unique ID, and refuse
+  out-of-date status changes. It also proposed time limits and three delivery attempts.
+- **Anand decided:** Accepted all, including the assumptions. No reason given.
+- **Result:** Recorded in decisions 017, 018 and 019. All nine architecture topics now have a decision.

@@ -1,0 +1,51 @@
+# How we use AI on this project
+
+We turn one large problem into small tasks. Each task goes to an agent with one job,
+and a person approves each stage.
+
+```mermaid
+flowchart LR
+  A[Brief] --> B["/plan-architecture"]
+  B --> C{Anand approves architecture}
+  C --> D["/split-into-tasks"]
+  D --> E{Anand approves coding}
+  E --> F[Developer agent: one task]
+  F --> G[Tester agent]
+  G --> H[Reviewer agent]
+  H -->|changes needed| F
+  H -->|passed| I[Anand reviews and commits]
+  I --> F
+```
+
+## Agents and skills
+
+- An **agent** is who does the work. It has one role and only the tools it needs.
+- A **skill** is how one kind of task is done. It is a short set of steps with a clear finish.
+
+| Step | Backend agent | Backend skills | Frontend agent | Frontend skills |
+|---|---|---|---|---|
+| Design | `backend-architect` | `/be-design-data`, `/be-design-api` | `frontend-architect` | `/fe-design-screen` |
+| Build | `backend-developer` | `/be-build-task` | `frontend-developer` | `/fe-build-task`, `/fe-connect-api` |
+| Test | `backend-tester` | `/be-write-tests` | `frontend-tester` | `/fe-write-tests` |
+| Review | `backend-reviewer` | `/be-review` | `frontend-reviewer` | `/fe-review` |
+
+Shared skills in the root folder: `/plan-architecture`, `/split-into-tasks`, `/log-journal`.
+
+## Where to start Claude Code
+
+| Work | Start in |
+|---|---|
+| Architecture, task splitting | the root folder |
+| Backend task | `backend/` |
+| Frontend task | `frontend/` |
+
+Agents are found from the folder you start in, up to the root. Starting in `backend/`
+gives you the backend agents plus the shared skills. The root folder has no agents.
+
+## Example: one backend task
+
+1. Start Claude Code in `backend/`.
+2. `/be-build-task 003`
+3. "Use the backend-tester agent on task 003."
+4. "Use the backend-reviewer agent on task 003."
+5. Read the change yourself, commit it, then run `/log-journal`.
