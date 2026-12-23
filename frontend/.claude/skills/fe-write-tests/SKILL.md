@@ -1,18 +1,17 @@
 ---
 name: fe-write-tests
-description: Write frontend tests for a task from the adjuster's point of view.
+description: Check a frontend task by hand from the adjuster's point of view. No automated tests (decision 021).
 argument-hint: "[task number]"
 ---
 
-Write tests for frontend task: $ARGUMENTS
+Check frontend task: $ARGUMENTS
 
 1. Read `../docs/approvals.md`. Stop if Coding is not approved.
 2. Read the task and its screen design in `../docs/screens/`.
-3. Find elements the way a person does, by label, role or visible text.
-4. Cover the cases that apply: main path, loading, empty, server error, out-of-date claim,
-   double click on submit, and input kept after a failure.
-5. Use replies that match `../docs/api-contract.md`.
-6. Keep full browser tests for the one or two most important journeys.
-7. Run the new tests, then the whole set once at the end.
+3. Start the backend and frontend, and open the screen in a browser.
+4. Try the cases that apply: main path, loading, empty, server error, out-of-date claim,
+   double click on submit, input kept after a failure, and keyboard only.
+5. Compare the replies with `../docs/api-contract.md`.
+6. Record each check and its real result in the task file.
 
-Done when each "Done when" check has a test, or a stated reason why not.
+Done when each "Done when" check has a recorded result, or a stated reason why not.

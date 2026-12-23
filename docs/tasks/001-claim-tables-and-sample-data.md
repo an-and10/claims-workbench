@@ -2,7 +2,7 @@
 
 - **Side:** backend
 - **Depends on:** none
-- **Status:** To do
+- **Status:** Done
 
 ## Goal
 
@@ -29,8 +29,8 @@ The backend starts against an empty PostgreSQL database and fills it with claims
 
 ## Done when
 
-- [ ] The app starts against an empty database, and the tables and sample claims exist
-- [ ] A second start succeeds and does not duplicate data
-- [ ] A test shows the database refuses a claim whose details do not match its type
-- [ ] No password is in the repository
-- [ ] Reviewer agent has no open blocking findings
+- [x] The app starts against an empty database, and the tables and sample claims exist
+- [x] A second start succeeds and does not duplicate data
+- [x] A test shows the database refuses a claim whose details do not match its type
+- [x] No password is in the repository
+- [x] Reviewer agent has no open blocking findings

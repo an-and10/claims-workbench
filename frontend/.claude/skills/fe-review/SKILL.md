@@ -16,8 +16,8 @@ Review frontend task: $ARGUMENTS. Do not edit files.
    - does not copy business rules from the backend
    - works by keyboard, has labels, and does not rely on colour alone
    - money and dates show their currency and format clearly
-   - tests would fail if the behaviour broke
-3. Run the tests and `npm run build`.
+   - the task file records what was checked by hand, including one failure
+3. Run `npm run build`.
 
 Report "Pass" or "Changes needed". List each finding with file, line, what the adjuster would
 see, and whether it is blocking.

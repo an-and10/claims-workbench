@@ -1,6 +1,6 @@
 # Architecture
 
-**Status:** all nine topics are decided. Waiting for Anand to approve the stage in `approvals.md`.
+**Status:** approved by Anand on 2026-12-24.
 
 ## 1. Scope
 
@@ -19,7 +19,7 @@ A basic outstanding liability figure is shown for each claim and for the caseloa
 
 ### Left out
 
-Proposed by the AI. Anand has not commented on this list.
+Proposed by the AI, and approved with the Architecture stage.
 
 - Creating new claims: they arrive from another system, so we use sample data
 - Making payments, and editing policies

@@ -2,8 +2,8 @@
 
 Java 21 and Spring Boot, built with Maven. The approval gate in `../CLAUDE.md` applies.
 
-The package structure, database and service boundaries are not decided yet. They will be
-in `../docs/architecture.md`. Do not assume them.
+The package structure, database and service boundaries are in `../docs/architecture.md`, with
+the reasons in `../docs/decisions/`. Follow them. If something is missing there, ask Anand.
 
 ## Rules for all backend work
 

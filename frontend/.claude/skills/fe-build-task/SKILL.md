@@ -12,7 +12,7 @@ Build frontend task: $ARGUMENTS
 3. Say in a few lines what you will change, then set the task to "In progress".
 4. Build in this order: layout, real data using `/fe-connect-api`, actions, then the loading,
    empty and error states.
-5. Add a test for the main path and one failure, then run the tests and `npm run build`.
+5. Run `npm run build`. Do not add automated tests (decision 021).
 6. Open the screen against the running backend. Try the main path, a failure, and keyboard only.
 7. Tick the "Done when" checks you have confirmed and set the task to "In review".
 
