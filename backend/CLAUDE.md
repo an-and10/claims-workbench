@@ -12,6 +12,8 @@ the reasons in `../docs/decisions/`. Follow them. If something is missing there,
 - Use `BigDecimal` with a currency for money. Never add amounts in different currencies.
 - Return errors in one consistent format, with a message an adjuster can understand.
 - Check input at the API edge. Never log personal data about a claimant.
+- Keep code simple enough for any developer to follow: short methods, plain names, and no clever
+  shortcuts. If a simpler version does the job, use it.
 - Ask before adding a dependency to `pom.xml`.
 
 ## Commands (once there is code)
