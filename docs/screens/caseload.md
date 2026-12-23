@@ -25,7 +25,7 @@ Address: `/`. Used by tasks 003 and 009.
 ```
 Claims Workbench
 --------------------------------------------------------------------------------
-Outstanding, whole caseload:  INR 48,200.00 (approved 12,500.00)             [task 009]
+Outstanding, whole caseload:  INR 48,200.00 (approved INR 12,500.00)         [task 009]
 
 Search [ claim number or claimant ] [Search]
 Status [All v]  Type [All v]  Market [All v]  Sort [Most urgent v]  [Clear filters]
@@ -63,6 +63,7 @@ No due date         CLM-0030  Sample Name     Motor     Market 2  Closed     INR
 | No match | "No claims match these filters." and Clear filters |
 | No claims at all | "You have no claims." |
 | Error or no answer in 10 seconds | "We could not load your claims.", then the reason: the API's message, no connection, no answer in time, or a problem on our side. Then Try again. Rows already shown stay, marked as possibly out of date |
+| The total fails to load | "We could not load the outstanding total.", the reason and Try again, in place of the total. The claims still work |
 | Filters in the address are not valid | The API's message and Clear filters |
 
 ## If data changes while the page is open

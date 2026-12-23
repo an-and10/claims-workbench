@@ -26,7 +26,7 @@ An adjuster can see how much their open claims may still cost.
 
 - [x] The total shows INR and is labelled as the whole caseload, not the filtered list
 - [x] If the summary fails, the caseload still works
-- [ ] Reviewer agent has no open blocking findings
+- [x] Reviewer agent has no open blocking findings
 
 ## Checked by hand
 

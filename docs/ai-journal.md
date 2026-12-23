@@ -339,3 +339,20 @@ Each entry says who decided. Nothing is added after the fact to look better.
   important. Keep documents in the architecture and design.
 - **Result:** Recorded in decision 024. Tasks 010 and 011 are marked as designed but not built, and the
   README lists the gap. Task 012, messages, is next.
+
+## 2026-12-24: Task 009, liability total on the caseload
+
+- **Asked:** The developer and reviewer agents were asked to build and check task 009.
+- **AI produced:** One line above the filters with the total for the whole caseload and the approved
+  part. It loads separately, so the claims still work if it fails.
+- **What the AI got wrong:** Nothing blocking. The reviewer found that the design did not say what
+  happens when the total fails, and that its Try again button worked differently from the others.
+- **Result:** Both are fixed. Waiting for Anand's manual test and review.
+
+## 2026-12-24: Messages design approved
+
+- **Asked:** AI drafted how messages look on the claim screen, and asked Anand to approve it.
+- **AI suggested:** A repairer list, a message box and the conversation, all below the history.
+- **Anand decided:** Approved without changes. Their reason: it is simple and solid, with nothing
+  challenging to discuss.
+- **Result:** Task 013 starts once the messages API is ready.

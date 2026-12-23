@@ -90,7 +90,7 @@ On a narrow screen, the two columns become one.
 
 ## Messages (task 013)
 
-**Status:** draft, waiting for Anand's approval. The section sits below the history.
+**Status:** approved by Anand on 2026-12-24. The section sits below the history.
 
 ```
 Messages
