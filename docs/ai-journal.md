@@ -275,3 +275,24 @@ Each entry says who decided. Nothing is added after the fact to look better.
 - **Anand decided:** Approved. All their manual test cases passed, and they went through every file
   changed for the task, and saw the claim detail and history endpoints behind the screen.
 - **Result:** Task 005 is done. Task 006, the status change API, is next, with all three agents.
+
+## 2026-12-24: Task 006, status change API
+
+- **Asked:** The developer, tester and reviewer agents were asked to build and check task 006.
+- **AI produced:** One request that changes a claim's status. The status and its history line are saved
+  together, and a change based on old data is refused.
+- **What the AI got wrong:** The developer agent's first test for a failure halfway also passed with the
+  transaction removed, so it proved nothing. The agent found this by breaking the code on purpose, and
+  made the test stricter. The tester found no defects, but found two rules that no test protected. The
+  reviewer found repeated code in the error handling and one message written for developers.
+- **Result:** All are fixed, and all 88 tests pass. The tester also ran 60 races between changes in the
+  running app, and exactly one was saved each time. The AI chose to save a reason even when it is not
+  needed, and to set no length limit. Waiting for Anand's review.
+
+## 2026-12-24: Task 006 approved
+
+- **Asked:** Anand was asked to review the status change API.
+- **Anand decided:** Reviewed the endpoint and said it looks good. They asked where the buttons are on the
+  screen, so that they can check the status rules there.
+- **Result:** Task 006 is done. The buttons are task 007, which is next. Whether to limit the length of a
+  reason is still open.

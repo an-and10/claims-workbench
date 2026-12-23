@@ -144,13 +144,13 @@ class StatusChangeApiTest {
         assertNothingSaved("IN_REVIEW");
     }
 
-    @Test
-    void outOfDateVersionIsReportedBeforeAMoveThatIsNotAllowed() throws Exception {
+    /** From Closed, the first move is not allowed and the second one needs a reason. */
+    @ParameterizedTest
+    @ValueSource(strings = {"APPROVED", "IN_REVIEW"})
+    void outOfDateVersionIsReportedBeforeAnyOtherProblem(String toStatus) throws Exception {
         addClaim("CLOSED");
 
-        assertClaimChanged(changeStatus("""
-                { "toStatus": "APPROVED", "version": 2 }
-                """));
+        assertClaimChanged(changeStatus("{ \"toStatus\": \"" + toStatus + "\", \"version\": 2 }"));
     }
 
     @Test
@@ -164,7 +164,7 @@ class StatusChangeApiTest {
                           "code": "INVALID_INPUT",
                           "fieldErrors": [
                             { "field": "toStatus", "message": "Choose a status." },
-                            { "field": "version", "message": "Send the version of the claim you were looking at." }
+                            { "field": "version", "message": "Reload the claim and try again." }
                           ]
                         }
                         """));

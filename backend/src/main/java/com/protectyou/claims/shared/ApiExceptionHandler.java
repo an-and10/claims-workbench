@@ -59,42 +59,42 @@ class ApiExceptionHandler extends ResponseEntityExceptionHandler {
 
     @ExceptionHandler
     ResponseEntity<Object> handleNotFound(NotFoundException exception) {
-        return ResponseEntity.status(HttpStatus.NOT_FOUND).contentType(MediaType.APPLICATION_JSON).body(
-                new ApiError(Code.NOT_FOUND, exception.getMessage(), List.of()));
+        return reply(HttpStatus.NOT_FOUND, new ApiError(Code.NOT_FOUND, exception.getMessage(), List.of()));
     }
 
     @ExceptionHandler
     ResponseEntity<Object> handleInvalidInput(InvalidInputException exception) {
         InvalidField fieldError = new InvalidField(exception.getField(), exception.getMessage());
-        return ResponseEntity.badRequest().contentType(MediaType.APPLICATION_JSON).body(
-                new ApiError(Code.INVALID_INPUT, INVALID_VALUES, List.of(fieldError)));
+        return reply(HttpStatus.BAD_REQUEST, new ApiError(Code.INVALID_INPUT, INVALID_VALUES, List.of(fieldError)));
     }
 
     @ExceptionHandler
     ResponseEntity<Object> handleMoveNotAllowed(MoveNotAllowedException exception) {
-        return ResponseEntity.status(HttpStatus.CONFLICT).contentType(MediaType.APPLICATION_JSON).body(
-                new ApiError(Code.MOVE_NOT_ALLOWED, exception.getMessage(), List.of()));
+        return reply(HttpStatus.CONFLICT, new ApiError(Code.MOVE_NOT_ALLOWED, exception.getMessage(), List.of()));
     }
 
     /** The second exception is how the database layer reports two changes at the same moment. */
     @ExceptionHandler({ClaimChangedException.class, OptimisticLockingFailureException.class})
     ResponseEntity<Object> handleClaimChanged() {
-        return ResponseEntity.status(HttpStatus.CONFLICT).contentType(MediaType.APPLICATION_JSON).body(
-                new ApiError(Code.CLAIM_CHANGED, "This claim has changed since you opened it. "
-                        + "Check the latest details, then decide again.", List.of()));
+        return reply(HttpStatus.CONFLICT, new ApiError(Code.CLAIM_CHANGED,
+                "This claim has changed since you opened it. Check the latest details, then decide again.", List.of()));
     }
 
     /** The address is badly encoded, such as "search=100%". Not logged: it may contain a claimant's name. */
     @ExceptionHandler
     ResponseEntity<Object> handleUnreadableAddress(InvalidParameterException exception) {
-        return ResponseEntity.badRequest().contentType(MediaType.APPLICATION_JSON).body(errorFor(HttpStatus.BAD_REQUEST));
+        return reply(HttpStatus.BAD_REQUEST, errorFor(HttpStatus.BAD_REQUEST));
     }
 
     @ExceptionHandler
     ResponseEntity<Object> handleUnexpected(Exception exception) {
         log.error("Request failed unexpectedly", exception);
-        return ResponseEntity.internalServerError().contentType(MediaType.APPLICATION_JSON).body(
-                new ApiError(Code.UNEXPECTED, "Something went wrong on our side. Please try again.", List.of()));
+        return reply(HttpStatus.INTERNAL_SERVER_ERROR, new ApiError(Code.UNEXPECTED,
+                "Something went wrong on our side. Please try again.", List.of()));
+    }
+
+    private static ResponseEntity<Object> reply(HttpStatus status, ApiError error) {
+        return ResponseEntity.status(status).contentType(MediaType.APPLICATION_JSON).body(error);
     }
 
     private static ApiError errorFor(HttpStatusCode status) {

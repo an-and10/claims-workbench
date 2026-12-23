@@ -7,7 +7,7 @@ record StatusChangeRequest(
         @NotNull(message = "Choose a status.")
         ClaimStatus toStatus,
         String reason,
-        @NotNull(message = "Send the version of the claim you were looking at.")
+        @NotNull(message = "Reload the claim and try again.")
         Long version) {
 
     /** A blank reason counts as no reason. */

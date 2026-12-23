@@ -3,13 +3,15 @@ package com.protectyou.claims.claim;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.awaitility.Awaitility.await;
 import static org.mockito.ArgumentMatchers.any;
-import static org.mockito.Mockito.doThrow;
-import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.doAnswer;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
 
 import java.sql.Connection;
 import java.util.List;
 import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.atomic.AtomicReference;
 import javax.sql.DataSource;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
@@ -21,6 +23,7 @@ import org.springframework.http.MediaType;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.mock.web.MockHttpServletResponse;
 import org.springframework.test.context.bean.override.mockito.MockitoSpyBean;
+import org.springframework.test.json.JsonCompareMode;
 import org.springframework.test.web.servlet.MockMvc;
 
 /** Really saves, unlike the other tests, because it checks what is kept. So it removes its own claim afterwards. */
@@ -58,14 +61,27 @@ class StatusChangeTransactionTest {
         jdbc.update("DELETE FROM claim WHERE id = ?", CLAIM);
     }
 
+    /** The reply is built before the save is final, so check that it is exactly what was saved. */
+    @Test
+    void replyIsTheSameAsTheClaimReadAfterwards() throws Exception {
+        String reply = moveTo("APPROVED").getContentAsString();
+
+        mvc.perform(get("/api/claims/" + CLAIM))
+                .andExpect(content().json(reply, JsonCompareMode.STRICT));
+    }
+
     @Test
     void nothingIsSavedWhenTheHistoryLineFails() throws Exception {
-        doThrow(new IllegalStateException("history failed")).when(events).save(any());
+        AtomicReference<String> statusBeforeFailure = new AtomicReference<>();
+        doAnswer(call -> {
+            statusBeforeFailure.set(readStatus());
+            throw new IllegalStateException("history failed");
+        }).when(events).save(any());
 
         MockHttpServletResponse reply = moveTo("APPROVED");
 
         assertThat(reply.getStatus()).isEqualTo(500);
-        verify(events).save(any()); // The claim itself was already written, so this proves it was undone.
+        assertThat(statusBeforeFailure).hasValue("APPROVED"); // Already written, so it must have been undone.
         assertThat(jdbc.queryForObject("""
                 SELECT count(*) FROM claim
                 WHERE id = ? AND status = 'IN_REVIEW' AND version = 3 AND status_since = '2026-12-10T08:00:00Z'
@@ -108,6 +124,10 @@ class StatusChangeTransactionTest {
         } catch (Exception exception) {
             throw new IllegalStateException(exception);
         }
+    }
+
+    private String readStatus() {
+        return jdbc.queryForObject("SELECT status FROM claim WHERE id = ?", String.class, CLAIM);
     }
 
     private int countHistoryLines() {
