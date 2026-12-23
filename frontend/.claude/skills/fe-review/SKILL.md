@@ -15,7 +15,7 @@ Review frontend task: $ARGUMENTS. Do not edit files.
    - cannot submit twice
    - does not copy business rules from the backend
    - works by keyboard, has labels, and does not rely on colour alone
-   - money and dates show their currency and format clearly
+   - money shows INR, and dates show their format clearly
    - the task file records what was checked by hand, including one failure
 3. Run `npm run build`.
 

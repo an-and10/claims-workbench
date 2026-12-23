@@ -25,7 +25,7 @@ Address: `/`. Used by tasks 003 and 009.
 ```
 Claims Workbench
 --------------------------------------------------------------------------------
-Outstanding, whole caseload:  EUR 48,200.00 (approved 12,500.00)   GBP ...   [task 009]
+Outstanding, whole caseload:  INR 48,200.00 (approved 12,500.00)             [task 009]
 
 Search [ claim number or claimant ] [Search]
 Status [All v]  Type [All v]  Market [All v]  Sort [Most urgent v]  [Clear filters]
@@ -33,9 +33,9 @@ Status [All v]  Type [All v]  Market [All v]  Sort [Most urgent v]  [Clear filte
 30 claims                                            Updated 09:30  [Refresh]
 
 Due                 Claim     Claimant        Type      Market    Status     Outstanding
-Overdue by 9 days   CLM-0016  Skyler Sample   Property  Market 4  Waiting    EUR 31,400.00
-Due in 2 days       CLM-0021  Sample Name     Motor     Market 1  In review  EUR 1,250.00
-No due date         CLM-0030  Sample Name     Motor     Market 2  Closed     EUR 0.00
+Overdue by 9 days   CLM-0016  Skyler Sample   Property  Market 4  Waiting    INR 31,400.00
+Due in 2 days       CLM-0021  Sample Name     Motor     Market 1  In review  INR 1,250.00
+No due date         CLM-0030  Sample Name     Motor     Market 2  Closed     INR 0.00
 
                        [Previous]  Page 1 of 2  [Next]
 ```
@@ -46,7 +46,7 @@ No due date         CLM-0030  Sample Name     Motor     Market 2  Closed     EUR
   "Overdue by 9 days", "Overdue by less than a day", "Due in 2 days", "Due in less than a day" or
   "No due date". Overdue is also bold and coloured, but the words carry the meaning.
 - **Status, type and market** are shown as readable words, not codes.
-- **Money** shows its currency on every row.
+- **Money** shows INR on every row.
 - **Dropdowns** apply at once. **Search** applies on Enter or the Search button.
 - **The page address** holds the filters, sort and page number, so Back and refresh keep them.
   Changing a filter or the sort goes back to page 1.
@@ -62,7 +62,7 @@ No due date         CLM-0030  Sample Name     Motor     Market 2  Closed     EUR
 | Loaded | The table, the total and the time it was updated |
 | No match | "No claims match these filters." and Clear filters |
 | No claims at all | "You have no claims." |
-| Error or no answer in 10 seconds | The API's message, or "We could not load your claims." and Try again. Rows already shown stay, marked as possibly out of date |
+| Error or no answer in 10 seconds | "We could not load your claims.", then the reason: the API's message, no connection, no answer in time, or a problem on our side. Then Try again. Rows already shown stay, marked as possibly out of date |
 | Filters in the address are not valid | The API's message and Clear filters |
 
 ## If data changes while the page is open

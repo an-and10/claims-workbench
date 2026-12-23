@@ -17,8 +17,8 @@ the caseload can show about claims that need attention.
 
 ## Decision
 
-Option A. Anand gave no reason. The AI recommended it because Waiting helps the caseload
-show what needs attention.
+Option A. Anand accepted the AI's recommendation: Waiting helps the caseload show what needs
+attention.
 
 ## Consequences
 

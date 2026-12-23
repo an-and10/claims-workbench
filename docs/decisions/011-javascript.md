@@ -14,7 +14,9 @@ The frontend depends on the field names in the API contract.
 
 ## Decision
 
-Option B. Anand gave no reason. The AI had recommended option A.
+Option B, against the AI's recommendation. Anand's reason: TypeScript adds safety, but JavaScript
+avoids the extra time and code spent on types and casting. With limited time, it is the better way to
+start the application.
 
 ## Consequences
 

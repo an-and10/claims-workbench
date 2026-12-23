@@ -17,8 +17,8 @@ each has some fields of its own.
 
 ## Decision
 
-Option A. Anand gave no reason. The AI recommended it because adjusters work from one list
-and both types follow the same steps.
+Option A. Anand accepted the AI's recommendation: adjusters work from one list, and both types
+follow the same steps.
 
 ## Consequences
 

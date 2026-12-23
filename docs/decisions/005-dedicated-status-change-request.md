@@ -17,8 +17,8 @@ a reason, and always adds a history line.
 
 ## Decision
 
-Option A. Anand gave no reason. The AI recommended it because status is the only claim field
-adjusters change in our scope.
+Option A. Anand accepted the AI's recommendation: status is the only claim field adjusters change
+in our scope.
 
 ## Consequences
 

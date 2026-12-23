@@ -17,8 +17,8 @@ and be built in a few hours.
 
 ## Decision
 
-Option A. Anand gave no reason. The AI recommended it because one team, one database and a
-short time limit do not justify the cost of network calls between services.
+Option A. Anand accepted the AI's recommendation: one team, one database and a short time limit
+do not justify the cost of network calls between services.
 
 ## Consequences
 

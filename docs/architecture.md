@@ -31,6 +31,8 @@ Proposed by the AI, and approved with the Architecture stage.
 ### Assumptions, easy to change
 
 - **ASSUMPTION:** one sample adjuster is used until Anand settles login and roles.
+- Any user can open any claim, and no login is needed for now
+  ([decision 022](decisions/022-all-claims-open-to-all-users.md)).
 
 ## 2. Entities and claim lifecycle
 
@@ -169,16 +171,17 @@ Closed has no limit.
 The money ProtectYou may still have to pay on claims
 ([decision 013](decisions/013-liability-counts-open-claims.md)).
 
+- **Default currency: INR.** All money in the app is INR.
 - **Outstanding = estimated cost - amount paid**, for New, In review, Waiting and Approved.
 - Rejected and Closed claims count as zero. Reopening a claim makes it count again.
 - The summary covers the adjuster's whole caseload, not the current filters. It gives one total
-  for each currency, with the approved part shown separately. Currencies are never added together.
+  in INR, with the approved part shown separately.
 - The backend calculates it from current data on each request. It is not stored.
 - Estimate and paid are read only and come from the sample data
   ([decision 014](decisions/014-estimate-read-only.md)).
 
-**ASSUMPTIONS, easy to change:** each claim uses one currency, and outstanding is never below
-zero, even if more was paid than estimated.
+**ASSUMPTION, easy to change:** outstanding is never below zero, even if more was paid than
+estimated.
 
 ## 8. Synchronous and asynchronous work
 

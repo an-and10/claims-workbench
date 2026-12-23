@@ -17,8 +17,10 @@ messages to repairers. The target is 2 to 3 hours, with a hard cap of 5.
 
 ## Decision
 
-Option A. Anand gave no reason. The AI recommended it because it covers the whole brief,
-and because documents and messages give real examples of partial writes and async work.
+Option A. Anand accepted the AI's recommendation: it covers the whole brief, and documents
+and messages give real examples of partial writes and async work.
+Anand's reason for going deeper on caseload and status: given the time constraint, they have the most
+visibility in solving this complex problem.
 
 ## Consequences
 

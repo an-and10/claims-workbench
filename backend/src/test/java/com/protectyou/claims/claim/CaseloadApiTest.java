@@ -84,7 +84,7 @@ class CaseloadApiTest {
                     "statusSince": "2026-12-10T08:00:00Z",
                     "dueAt": "2026-12-17T08:00:00Z",
                     "overdue": true,
-                    "outstanding": { "amount": "1250.00", "currency": "EUR" }
+                    "outstanding": { "amount": "1250.00", "currency": "INR" }
                   }],
                   "page": 0, "size": 20, "totalItems": 1
                 }
@@ -250,7 +250,7 @@ class CaseloadApiTest {
                 INSERT INTO claim (id, claim_number, type, market, status, status_since, received_at, incident_date,
                                    incident_description, currency, estimated_cost, paid, policy_id, claimant_id,
                                    adjuster_id)
-                VALUES (?, ?, ?, ?, ?, ?::timestamptz, '2026-01-01T08:00:00Z', '2026-01-01', 'Test incident', 'EUR',
+                VALUES (?, ?, ?, ?, ?, ?::timestamptz, '2026-01-01T08:00:00Z', '2026-01-01', 'Test incident', 'INR',
                         2000.00, 750.00, (SELECT min(id) FROM policy), ?, 9000)
                 """, id, claimNumber, type, market, status, statusSince, claimantId);
     }

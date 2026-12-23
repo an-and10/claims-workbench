@@ -9,7 +9,7 @@ the reasons in `../docs/decisions/`. Follow them. If something is missing there,
 
 - Follow `../docs/api-contract.md` exactly. Never return a database entity from an endpoint.
 - Keep business rules out of controllers.
-- Use `BigDecimal` with a currency for money. Never add amounts in different currencies.
+- Money: `BigDecimal`, all money is INR.
 - Return errors in one consistent format, with a message an adjuster can understand.
 - Check input at the API edge. Never log personal data about a claimant.
 - Keep code simple enough for any developer to follow: short methods, plain names, and no clever

@@ -15,7 +15,7 @@ The brief asks what the system needs to know about outstanding liability exposur
 
 ## Decision
 
-Option A. Anand gave no reason. The AI recommended it because exposure means what we might owe.
+Option A. Anand accepted the AI's recommendation: exposure means what we might owe.
 
 ## Consequences
 

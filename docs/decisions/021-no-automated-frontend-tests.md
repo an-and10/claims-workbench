@@ -15,7 +15,8 @@ The frontend had no test libraries.
 
 ## Decision
 
-Option B. Anand gave no reason. The AI had recommended option A.
+Option B, against the AI's recommendation. Anand's reason: with a 5-hour cap, testing time goes into
+the backend, where the business rules are. Anand tests every frontend task by hand.
 
 ## Consequences
 
