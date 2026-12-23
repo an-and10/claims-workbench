@@ -339,3 +339,76 @@ Each entry says who decided. Nothing is added after the fact to look better.
   important. Keep documents in the architecture and design.
 - **Result:** Recorded in decision 024. Tasks 010 and 011 are marked as designed but not built, and the
   README lists the gap. Task 012, messages, is next.
+
+## 2026-12-24: Task 009, liability total on the caseload
+
+- **Asked:** The developer and reviewer agents were asked to build and check task 009.
+- **AI produced:** One line above the filters with the total for the whole caseload and the approved
+  part. It loads separately, so the claims still work if it fails.
+- **What the AI got wrong:** Nothing blocking. The reviewer found that the design did not say what
+  happens when the total fails, and that its Try again button worked differently from the others.
+- **Result:** Both are fixed. Waiting for Anand's manual test and review.
+
+## 2026-12-24: Messages design approved
+
+- **Asked:** AI drafted how messages look on the claim screen, and asked Anand to approve it.
+- **AI suggested:** A repairer list, a message box and the conversation, all below the history.
+- **Anand decided:** Approved without changes. Their reason: it is simple and solid, with nothing
+  challenging to discuss.
+- **Result:** Task 013 starts once the messages API is ready.
+
+## 2026-12-24: Task 009 approved
+
+- **Asked:** Anand was asked to test and approve the liability total on the caseload.
+- **Anand decided:** Approved after testing it by hand.
+- **Result:** Task 009 is done. Anand asked to start task 013, messages on the claim screen. It is built
+  against the agreed API contract while the messages API is still being finished.
+
+## 2026-12-24: When the simulated reply arrives
+
+- **Asked:** The API saves the simulated reply at the moment of delivery, while the design said a few
+  seconds later. AI asked which one to keep.
+- **AI suggested:** Keep the simpler code and correct the design, because the adjuster still sees the
+  reply a few seconds after sending.
+- **Anand decided:** Accepted.
+- **Result:** Section 8 of the architecture is corrected.
+
+## 2026-12-24: Tasks 012 and 013, messages
+
+- **Asked:** The developer, tester and reviewer agents were asked to build and check the messages API, and
+  the developer and reviewer agents the messages screen.
+- **AI produced:** Messages that are saved at once and delivered in the background, a simulated repairer
+  that replies, and a conversation on the claim screen that updates by itself.
+- **What the AI got wrong:** Nothing blocking in the two reviews. They found that a server error did not
+  say the message was not sent, that "Loading messages..." kept coming back while the backend was down,
+  that two input checks had no test, and that one comment promised too much about replacing the simulator.
+- **Choices Anand has not reviewed yet:** no repairer is chosen at first, repairers of both trades are
+  listed for every claim, and closed claims can still be messaged.
+- **Result:** The findings above are fixed. The tester stopped the running app with messages still waiting,
+  and all were delivered once after a restart. It found no defects. Waiting for Anand's manual test and
+  review.
+
+## 2026-12-24: Tasks 012 and 013 approved
+
+- **Asked:** Anand was asked to test and approve messages, and to decide on three open choices.
+- **AI suggested:** Change the history line from "Message sent to" to "Message to", because it also shows
+  for messages that later fail. Keep the other two: no repairer chosen at first with both trades listed,
+  and closed claims can be messaged.
+- **Anand decided:** Approved both tasks as fine for the scope, with no further changes. The history
+  wording stays, and so do the other two choices.
+- **Result:** The history wording is listed in the README as a known gap. The build is finished, and the
+  README and the walkthrough come next.
+
+## 2026-12-24: Anand's reflection on working with AI
+
+Anand's own view, with the wording tidied by the AI. The AI suggested the point about cost, from earlier
+entries, and Anand agreed:
+
+- **Pace:** it saved time and improved productivity.
+- **Quality:** it helped to find edge cases and more business use cases.
+- **Design:** it helped to work out the best possible architecture for the problem, along with the
+  trade-offs that came with each choice.
+- **Cost:** it also took time to correct. It started coding before there was a plan, and its caseload
+  query was too complicated and had to be simplified.
+
+The entries above show where the AI was wrong or overruled.

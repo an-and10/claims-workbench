@@ -2,7 +2,7 @@
 
 - **Side:** frontend
 - **Depends on:** 003, 008
-- **Status:** In review
+- **Status:** Done, approved by Anand on 2026-12-24 after their own manual test
 
 ## Goal
 
@@ -26,7 +26,7 @@ An adjuster can see how much their open claims may still cost.
 
 - [x] The total shows INR and is labelled as the whole caseload, not the filtered list
 - [x] If the summary fails, the caseload still works
-- [ ] Reviewer agent has no open blocking findings
+- [x] Reviewer agent has no open blocking findings
 
 ## Checked by hand
 

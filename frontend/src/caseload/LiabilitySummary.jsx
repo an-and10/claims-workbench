@@ -2,15 +2,13 @@ import { formatMoney } from '../utils/format.js';
 
 // What the whole caseload may still cost. "liability" is what useLoad returned.
 export function LiabilitySummary({ liability }) {
-  const { data, error, loading, reload } = liability;
+  const { data, error, reload } = liability;
 
   if (error) {
     return (
       <div className="liability" role="alert">
         <p>We could not load the outstanding total. {error.message}</p>
-        <button disabled={loading} onClick={reload}>
-          Try again
-        </button>
+        <button onClick={reload}>Try again</button>
       </div>
     );
   }

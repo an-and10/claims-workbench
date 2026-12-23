@@ -26,6 +26,14 @@ export function getMoveLabel(fromStatus, toStatus) {
   return toStatus === 'IN_REVIEW' ? MOVES_TO_REVIEW[fromStatus] : MOVES[toStatus];
 }
 
+// How far a message to a repairer has come.
+export const DELIVERY_STATUSES = {
+  SENDING: 'Sending',
+  SENT: 'Sent',
+  FAILED:
+    'Failed. The repairer did not get this message. You can send it again as a new message.',
+};
+
 export const TYPES = {
   MOTOR: 'Motor',
   PROPERTY: 'Property',
