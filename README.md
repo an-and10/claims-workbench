@@ -7,6 +7,10 @@ React frontend.
 opens with its details and history. Adjusters can change its status and exchange messages with
 repairers, who are simulated. Documents are designed but not built.
 
+**How it was built:** in about 3 hours 50 minutes, including planning. AI developer, tester and reviewer
+agents worked on small tasks, and a person made every key decision. See
+[How this was built with AI](#how-this-was-built-with-ai).
+
 | Folder | Contents |
 |---|---|
 | `backend/` | Java 21 and Spring Boot project, with its agents and skills |
@@ -83,22 +87,95 @@ You need Java 21, Maven, Node.js 20.19 or later, and PostgreSQL (built with vers
 Sample dates are set when the data is first created, so more claims become overdue each day. For
 fresh dates, drop and recreate the `claims_workbench` database, then start the app again.
 
-## How AI was used
+## How this was built with AI
 
-AI agents wrote the plans and code in small tasks. Anand directed the work: they made the design
-choices, reviewed each task before approving it, and did all the Git work. Some examples of where
-their review changed the result:
+The idea was to give AI agents small tasks with clear limits, and keep every decision with a person. Anand
+planned the work with the AI, approved each stage, and reviewed, tested and committed the result
+([decision 025](docs/decisions/025-separate-agents-with-human-approval.md)).
 
-- **Stopped early coding.** The AI started on the backend before there was a plan. Anand required an
-  approved architecture first.
-- **Overrode the AI's advice.** They chose PostgreSQL over H2, files on disk over files in the database,
-  JavaScript over TypeScript, and our own data loading over TanStack Query.
-- **Asked for simpler code.** They found the caseload query too complicated. It was rewritten as two
-  readable queries, and simplicity became a rule for every agent.
-- **Improved the frontend structure.** They asked for separate folders for hooks and helpers, shared API
-  paths, and clearer handling of different errors.
+```mermaid
+flowchart LR
+  A[Plan and decisions] --> B{Anand approves}
+  B --> C[13 small tasks]
+  C --> D[Developer agent]
+  D --> E[Tester agent, on risky tasks]
+  E --> F[Reviewer agent]
+  F -->|changes needed| D
+  F -->|passed| G{Anand reviews, tests and commits}
+  G -->|next task| D
+```
 
-The [AI journal](docs/ai-journal.md) has the full record, including what the AI got wrong.
+### Time spent
+
+| Stage | Time |
+|---|---|
+| Setup, architecture and task planning | About 1 hour 35 minutes |
+| Building, testing and reviewing 11 tasks | About 2 hours |
+| Final documents and checks | About 15 minutes |
+| **Total** | **About 3 hours 50 minutes** |
+
+Over a third of the time went into planning, before any code. Screenshots and more detail in the documents
+were added later the same day, with no code changes.
+
+### In numbers
+
+| | |
+|---|---|
+| Tasks | 13 planned, 11 built, 2 designed only |
+| Reviewer agent | Checked all 11 built tasks |
+| Tester agent | Checked the 5 riskiest built tasks |
+| Backend tests | 109, all passing |
+| Decision records | 25, with options and trade-offs |
+
+### Where Anand was involved
+
+| Step | What Anand did |
+|---|---|
+| Planning | Chose between options for every main topic, and approved the architecture |
+| Before coding | Approved the coding stage. No code was allowed until then |
+| Screen design | Approved the design of each screen before it was built |
+| Each task | Read the changes, asked for improvements, and approved the task |
+| Screens | Tested them by hand after the agents' own checks |
+| Scope | Decided what to leave out when time was short |
+| Git | Made every commit |
+
+### Who did what
+
+| Role | Job | Limit |
+|---|---|---|
+| Anand | Decides, approves, tests by hand, and does all Git work | |
+| Developer agent | Builds one task from its task file | Builds only what the task lists, and stops if the task conflicts with the API contract |
+| Tester agent | Tries to break the riskiest work, such as status changes and messages | Did not write the code it tests |
+| Reviewer agent | Checks the change against the task, contract and project rules | Reports problems, and never edits files |
+
+Each role has its own instructions, kept in `backend/.claude/` and `frontend/.claude/`. The
+[workflow](docs/workflow.md) explains the steps, and [approvals](docs/approvals.md) shows each stage.
+
+### Where Anand overruled the AI
+
+| The AI suggested | Anand decided | Why |
+|---|---|---|
+| Start coding at once | An approved architecture first | No code before there is a plan |
+| H2 database | [PostgreSQL](docs/decisions/007-postgresql.md) | Already installed on their machine |
+| Files in the database | [Files on disk](docs/decisions/008-files-on-disk.md), S3 in production | Quick access |
+| TypeScript | [JavaScript](docs/decisions/011-javascript.md) | Less time spent on types |
+| TanStack Query | [Our own data loading](docs/decisions/012-own-data-loading.md) | The library was not needed |
+| Automated frontend tests | [Manual tests](docs/decisions/021-no-automated-frontend-tests.md) | Testing time went to the business rules |
+| Build documents next | [Messages first](docs/decisions/024-documents-designed-not-built.md) | More important in the time left |
+
+Anand's code reviews also led to a simpler caseload query and a clearer frontend structure. Both became
+rules that every later agent had to follow.
+
+### Mistakes the checks caught
+
+| Mistake by the AI | Caught by |
+|---|---|
+| A quick double click on Resume review also approved the claim | Developer agent, and the tester found that a slow triple click still did it |
+| A failed search would have written a claimant's name to the log | Reviewer agent |
+| A test for half-finished saves passed even without the transaction, so it proved nothing | Developer agent, by breaking the code on purpose |
+| The caseload query was too complicated to follow | Anand |
+
+The [AI journal](docs/ai-journal.md) has the full record.
 
 ## Key design decisions
 
@@ -131,6 +208,8 @@ has the options and trade-offs behind each choice. The main ones:
 - **No reason when rejecting or reopening a claim.** The history does not say why. The API already
   accepts an optional reason, so the next step is a form for it
   ([decision 023](docs/decisions/023-no-reasons-for-now.md)).
+- **An approved claim can be closed with money still unpaid.** It then no longer counts as outstanding.
+  Payments are not recorded in this app, so the next step is to record them and check before closing.
 - **The history does not show a failed delivery.** It says "Message sent to" as soon as a message is saved.
   The conversation shows whether it was sent or failed.
 - **One running copy of the backend.** With two copies, both could deliver the same message. The next step
