@@ -13,6 +13,53 @@ repairers, who are simulated. Documents are designed but not built.
 | `frontend/` | React 19 project, with its agents and skills |
 | `docs/` | [Workflow](docs/workflow.md), [approvals](docs/approvals.md), [AI journal](docs/ai-journal.md), [architecture](docs/architecture.md), [API contract](docs/api-contract.md), tasks and decisions |
 
+## Features and screenshots
+
+All names and amounts are made up. The orange boxes were added to the pictures and are not part of the app.
+
+### Caseload
+
+![Caseload screen with six numbered areas](docs/images/caseload.png)
+
+1. **Outstanding total:** what may still have to be paid on the whole caseload, and how much of it is approved.
+2. **Search:** by claim number or claimant name.
+3. **Filters:** by status, type and market.
+4. **Sorting:** most urgent first, or newest first.
+5. **Urgency:** each status has a time limit. Claims past it are marked as overdue.
+6. **Paging:** 20 claims on each page.
+
+Filters can be combined. Here they show only motor claims in review:
+
+![Caseload filtered to motor claims in review](docs/images/caseload-filtered.png)
+
+### Claim
+
+![Claim screen with five numbered areas](docs/images/claim.png)
+
+1. **Next step:** only the moves allowed from the current status.
+2. **Amounts:** outstanding, estimated and paid.
+3. **History:** every status change and message, with who and when.
+4. **New message:** write to a partner repairer.
+5. **Conversation:** shows whether each message was sent or failed. Replies appear without a refresh.
+
+### Status changes
+
+| Status | Buttons shown |
+|---|---|
+| New | Start review |
+| In review | Approve, Reject, Mark as waiting |
+| Waiting | Resume review |
+| Approved or Rejected | Close claim |
+| Closed | Reopen |
+
+After a change, the page confirms it and shows the next buttons:
+
+![A saved status change with the next buttons](docs/images/status-change.png)
+
+If a colleague changed the claim first, the change is refused and the latest claim is shown:
+
+![A refused status change on a claim that someone else changed](docs/images/status-refused.png)
+
 ## Run locally
 
 You need Java 21, Maven, Node.js 20.19 or later, and PostgreSQL (built with version 17).
