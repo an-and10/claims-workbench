@@ -24,6 +24,17 @@ straight to the reviewer.
 There are no automated frontend tests. Agents check each screen in the browser, then Anand tests it by
 hand before approving it ([decision 021](decisions/021-no-automated-frontend-tests.md)).
 
+## Why it works this way
+
+- **The author is not the judge.** One agent writes the code, and another checks it.
+- **Small tasks.** Each task file says what is in scope, what is not, and when it is done.
+- **Approval by a person.** Only Anand approves a stage or a task, and only Anand uses Git.
+- **Corrections become rules.** When Anand asked for simpler code and clearer folders, both were written into
+  the `CLAUDE.md` files, so later agents followed them.
+
+The reasons are in [decision 025](decisions/025-separate-agents-with-human-approval.md), and the
+[AI journal](ai-journal.md) shows what the checks found.
+
 ## Agents and skills
 
 - An **agent** is who does the work. It has one role and only the tools it needs.

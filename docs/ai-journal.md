@@ -412,3 +412,13 @@ entries, and Anand agreed:
   query was too complicated and had to be simplified.
 
 The entries above show where the AI was wrong or overruled.
+
+## 2026-12-24: No more features, show how AI was directed
+
+- **Asked:** After the build, Anand asked whether the business rules were strong enough.
+- **AI suggested:** Add a required reason for Reject and Reopen, but only if changes this late are allowed.
+  It also found a gap that was not listed: an approved claim can be closed with money still unpaid.
+- **Anand decided:** No more code. What is built is enough for the time given. Use the documents to show how
+  the agents, approvals and decisions worked, and how long it took.
+- **Result:** The README has the time spent, each agent's role and Anand's part in every step. Decision 025
+  records the approach, and the new gap is in the README.
